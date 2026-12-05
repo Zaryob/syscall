@@ -678,7 +678,8 @@
     document.querySelectorAll('[data-console-search]').forEach(button => {
       button.setAttribute('aria-keyshortcuts', slashIsLocal ? 'Control+K Meta+K' : '/ Control+K Meta+K');
       const hint = button.querySelector('kbd');
-      if (hint && slashIsLocal) hint.textContent = modifierKey;
+      // One hint on every site: Ctrl/⌘ K opens this search everywhere, "/" only where the page has no search of its own.
+      if (hint) hint.textContent = modifierKey;
     });
 
     const searchTriggers = document.querySelectorAll('[data-console-search], [data-console-search-compact]');
