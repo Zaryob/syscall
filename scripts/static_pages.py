@@ -563,6 +563,12 @@ class Writer:
             title = t['call_title_reserved' if reserved else 'call_title_earlier'].format(**values)
             description = t['call_description_absent'].format(**values)
         body = ['<h1><code>{}</code> <span class="normal static-release">{}</span></h1>\n'.format(escape(name), escape(t['call_kind']))]
+        learning_routes = {'pread64': 'abi', 'futex': 'runtime'}
+        if name in learning_routes:
+            route = 'ogrenme-rotalari' if lang == 'tr' else 'en/learning-routes'
+            label = 'Öğrenme rotası' if lang == 'tr' else 'Learning route'
+            link = 'Rotaya dön' if lang == 'tr' else 'Back to route'
+            body.append(f'<nav aria-label="{label}"><a href="https://zaryob.github.io/{route}/#{learning_routes[name]}">{link}</a></nav>\n')
         if note:
             body.append('<p class="abi-lede static-note">{}</p>\n'.format(escape(note)))
         body.append('<p>{}</p>\n'.format(escape(' '.join(summary)).replace('\0', '<code>{}</code>'.format(escape(name)))))
