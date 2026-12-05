@@ -39,41 +39,50 @@
   font: 600 var(--text-sm)/1.4 var(--font-prose);
 }
 .console-syscall .static-links a:hover { background: var(--selection); }
-.console-syscall .reference-directory {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
-  gap: 24px clamp(24px, 5vw, 64px);
-  max-width: 64rem;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
+.console-syscall .reference-directory { padding-top: 20px; border-top: 1px solid var(--line); }
 .console-syscall .reference-directory h2 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   font: 600 var(--text-h3)/1.35 var(--font-prose);
 }
-.console-syscall .library-navigation ul { margin: 0; padding: 0; list-style: none; }
-.console-syscall .library-navigation a { display: inline-flex; align-items: center; min-height: 36px; font: var(--text-base)/1.4 var(--font-prose); }
 .console-syscall .architecture-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: 0 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .console-syscall .architecture-links a {
-  display: flex;
-  align-items: center;
+  display: grid;
+  gap: 2px;
   min-height: 44px;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--text-base);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
   text-decoration: none;
 }
-.console-syscall .architecture-links a:hover { text-decoration: underline; }
+.console-syscall .architecture-links a:hover { border-color: var(--accent); }
+.console-syscall .architecture-links a:hover strong { color: var(--accent); }
+.console-syscall .architecture-links__path { color: var(--accent); font: var(--text-xs)/1.4 var(--font-mono); }
+.console-syscall .architecture-links strong { font: 600 var(--text-base)/1.4 var(--font-mono); }
+.console-syscall .architecture-links__abi { color: var(--muted); font: var(--text-xs)/1.4 var(--font-mono); }
+
+/* The bar under the site header: tables first, each reference section one link away. */
+.console-syscall .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; min-height: 54px; padding: 8px var(--gutter); border-bottom: 1px solid var(--line); background: var(--paper); }
+.console-syscall .topbar-left, .console-syscall .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.console-syscall .topbar .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--control-border); border-radius: 4px; background: transparent; font: var(--text-xs)/1.5 var(--font-mono); text-decoration: none; white-space: nowrap; }
+.console-syscall .topbar .button.primary { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 600; font-size: var(--text-sm); }
+.console-syscall .topbar .button.secondary { color: var(--muted); }
+.console-syscall .topbar .button.secondary:hover, .console-syscall .topbar .button[aria-current] { border-color: var(--accent); color: var(--accent); }
+.console-syscall .topbar .count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; padding: 0 6px; border-radius: 9px; background: color-mix(in srgb, var(--paper) 22%, transparent); font-size: var(--text-xs); }
+.console-syscall .section-page { max-width: 64rem; padding-top: 28px; }
+.console-syscall .section-page .documentation { margin-top: 0; padding-top: 0; border-top: 0; }
+.console-syscall .section-page h1 { margin-bottom: 16px; font-size: var(--text-h1); }
 @media (max-width: 760px) {
-  .console-syscall .reference-directory { grid-template-columns: minmax(0, 1fr); }
-  .console-syscall .library-navigation ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0 12px; }
-  .console-syscall .library-navigation a { min-height: 44px; }
+  .console-syscall .topbar .button { min-height: 44px; }
+  .console-syscall .topbar-right { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); max-width: 100vw; scrollbar-width: none; }
 }
 
 .console-syscall #reference { padding-top: 24px; }

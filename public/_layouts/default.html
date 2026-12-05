@@ -81,6 +81,22 @@
 <body class="console-site console-syscall">
   <a class="skip-link" href="#main"><span data-i18n="Skip to content">{% if document_lang == 'tr' %}İçeriğe geç{% else %}Skip to content{% endif %}</span></a>
   {% include console-header.html %}
+  {% comment %}One bar on every page: the tables first, each reference section one link away.{% endcomment %}
+  {% assign top_prefix = '' %}{% if document_lang == 'tr' %}{% assign top_prefix = '/tr' %}{% endif %}
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="button primary" href="{{ top_prefix | append: '/' | relative_url }}#architectures"><span>{% if document_lang == 'tr' %}Tablolar{% else %}Tables{% endif %}</span><span class="count">{{ site.data.syscall_release.architectures | size }}</span><span class="console-sr-only"> — {% if document_lang == 'tr' %}mimariye göre sistem çağrısı tabloları{% else %}system call tables by architecture{% endif %}</span></a>
+      <a class="button secondary" href="{{ top_prefix | append: '/call/' | relative_url }}"{% if page.url contains '/call/' %} aria-current="true"{% endif %}>{% if document_lang == 'tr' %}Tüm çağrılar A–Z{% else %}All calls A–Z{% endif %}</a>
+    </div>
+    <nav class="topbar-right" aria-label="{% if document_lang == 'tr' %}Başvuru bölümleri{% else %}Reference sections{% endif %}">
+      <a class="button secondary" href="{{ top_prefix | append: '/conventions/' | relative_url }}"{% if page.section == 'conventions' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Çağrı kuralları{% else %}Conventions{% endif %}</a>
+      <a class="button secondary" href="{{ top_prefix | append: '/errno/' | relative_url }}"{% if page.url contains '/errno/' %} aria-current="page"{% endif %}>errno</a>
+      <a class="button secondary" href="{{ top_prefix | append: '/signals/' | relative_url }}"{% if page.url contains '/signals/' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Sinyaller{% else %}Signals{% endif %}</a>
+      <a class="button secondary" href="{{ top_prefix | append: '/ioctl/' | relative_url }}"{% if page.url contains '/ioctl/' %} aria-current="page"{% endif %}>ioctl</a>
+      <a class="button secondary" href="{{ top_prefix | append: '/json-api/' | relative_url }}"{% if page.section == 'api' %} aria-current="page"{% endif %}>JSON API</a>
+      <a class="button secondary" href="{{ top_prefix | append: '/sources/' | relative_url }}"{% if page.section == 'sources' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Kaynaklar{% else %}Sources{% endif %}</a>
+    </nav>
+  </header>
   <main id="main" tabindex="-1">
 {{ content }}
   </main>

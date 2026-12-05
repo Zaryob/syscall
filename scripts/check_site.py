@@ -45,8 +45,8 @@ class Links(HTMLParser):
 
 
 # Pages besides the site root, each with its own canonical URL and sitemap entry.
-SECTION_PAGES = ['errno/', 'signals/', 'ioctl/']
-APPLICATION_PAGES = ['errno/', 'signals/', 'ioctl/', 'tr/', 'tr/errno/', 'tr/signals/', 'tr/ioctl/']
+SECTION_PAGES = ['errno/', 'signals/', 'ioctl/', 'conventions/', 'json-api/', 'sources/']
+APPLICATION_PAGES = SECTION_PAGES + ['tr/'] + ['tr/' + page for page in SECTION_PAGES]
 
 
 def check_page(site, base, relative):

@@ -375,7 +375,7 @@ class Writer:
             '<div class="static-top"><nav class="static-crumbs" aria-label="{}"><ol>{}</ol></nav>'.format(escape(t['breadcrumb']), trail) + \
             '<a class="static-language" data-translation-lang="{}" href="{}" hreflang="{}" lang="{}">{}</a></div>\n'.format(
                 other, escape(root + urls[other][1:]), other, other, escape(t['other_language'])) + \
-            body + self.sections(home, lang) + '</article>\n'
+            body + '</article>\n'
         target = self.output / source_file(path)
         target.parent.mkdir(parents=True, exist_ok=True)
         encoded = text.encode()
@@ -423,7 +423,7 @@ class Writer:
             escape(self.interactive(root, lang, arch_id)), escape(t['interactive_abi'].format(label=label)), escape(t['interactive_help'])))
         body.append('<section aria-labelledby="convention-title"><h2 id="convention-title">{}</h2>\n<dl class="static-facts">{}</dl>\n'.format(
             escape(t['convention']), ''.join('<div><dt>{}</dt><dd><code>{}</code></dd></div>'.format(escape(name), escape(value)) for name, value in convention if value)))
-        body.append('<p class="small">{} <a href="{}#conventions">{}</a>.{}</p></section>\n'.format(
+        body.append('<p class="small">{} <a href="{}conventions/">{}</a>.{}</p></section>\n'.format(
             escape(t['raw']), escape(home), escape(t['convention_more']),
             ' {} <a href="https://man7.org/linux/man-pages/man2/syscall.2.html">syscall(2)</a>.'.format(escape(t['bits32'])) if c.get('bits') == 32 else ''))
         caption = t['table_caption'].format(label=label, release=self.release)

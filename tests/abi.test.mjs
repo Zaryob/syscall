@@ -182,7 +182,7 @@ test('both languages define the same copy, and every UI key of the new pages is 
   for (const match of script.matchAll(/\bt\('([^']+)'/g)) used.add(match[1]);
   assert.ok(used.size > 40);
   for (const key of used) assert.ok(translated.has(key), `Missing Turkish UI string: ${key}`);
-  // The landing page leads to every section once, from the navigation under the architecture list.
-  const landing = await readFile(file('_includes/syscall_landing.html'), 'utf8');
-  for (const section of ['errno', 'signals', 'ioctl']) assert.equal(landing.split(`{{ edition_prefix | append: '/${section}/' | relative_url }}`).length - 1, 1, section);
+  // Every page leads to every section once, from the bar under the site header.
+  const layout = await readFile(file('_layouts/default.html'), 'utf8');
+  for (const section of ['errno', 'signals', 'ioctl', 'conventions', 'json-api', 'sources']) assert.equal(layout.split(`{{ top_prefix | append: '/${section}/' | relative_url }}`).length - 1, 1, section);
 });
