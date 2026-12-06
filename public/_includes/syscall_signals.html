@@ -4,9 +4,7 @@
 {% assign abi_release = site.data.syscall_release.abi_latest %}
 {% assign abi_document = '/data/abi/' | append: abi_release | append: '/signals.json' %}
     <section id="reference" data-abi-page="signals" tabindex="-1" aria-labelledby="table-title">
-      <p class="table-back"><a href="{{ edition_prefix | append: '/' | relative_url }}#architectures" data-abi-link>← <span data-i18n="Architectures">{{ labels["Architectures"][locale] | escape }}</span></a></p>
       <h1 id="table-title"><span data-i18n="Linux signals">{{ labels["Linux signals"][locale] | escape }}</span></h1>
-      {% include abi-nav.html current='signals' %}
       <p class="abi-lede" data-abi-copy="signalsLede">{{ labels["abi.signalsLede"][locale] }}</p>
       {% include abi-lookup.html label='Find a signal' %}
       <p id="arch-note" class="small"></p>

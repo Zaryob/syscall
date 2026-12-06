@@ -4,9 +4,7 @@
 {% assign abi_release = site.data.syscall_release.abi_latest %}
 {% assign abi_document = '/data/abi/' | append: abi_release | append: '/errno.json' %}
     <section id="reference" data-abi-page="errno" tabindex="-1" aria-labelledby="table-title">
-      <p class="table-back"><a href="{{ edition_prefix | append: '/' | relative_url }}#architectures" data-abi-link>← <span data-i18n="Architectures">{{ labels["Architectures"][locale] | escape }}</span></a></p>
       <h1 id="table-title"><span data-i18n="Linux errno values">{{ labels["Linux errno values"][locale] | escape }}</span></h1>
-      {% include abi-nav.html current='errno' %}
       <p class="abi-lede" data-abi-copy="errnoLede">{{ labels["abi.errnoLede"][locale] }}</p>
       {% include abi-lookup.html label='Find an error number' %}
       <p id="arch-note" class="small"></p>

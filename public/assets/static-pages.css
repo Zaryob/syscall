@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Generated pages per ABI and per syscall name (scripts/static_pages.py).
    Tables reuse .abi-table and .table-scroll from console/syscall.css. */
-.console-syscall .static-page { padding: 20px 0 8px; overflow-wrap: anywhere; }
+.console-syscall .static-page { padding: 28px 0 8px; overflow-wrap: anywhere; }
 .console-syscall .static-page h1 { margin-bottom: 12px; font-size: var(--text-h1); }
 .console-syscall .static-page h1 code { font-size: inherit; }
 .console-syscall .static-page h2 { margin: 34px 0 12px; }

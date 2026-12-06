@@ -5,9 +5,7 @@
 {% assign abi_document = '/data/abi/' | append: abi_release | append: '/ioctl.json' %}
 {% assign abi_registry = '/data/abi/' | append: abi_release | append: '/ioctl-numbers.json' %}
     <section id="reference" data-abi-page="ioctl" tabindex="-1" aria-labelledby="table-title">
-      <p class="table-back"><a href="{{ edition_prefix | append: '/' | relative_url }}#architectures" data-abi-link>← <span data-i18n="Architectures">{{ labels["Architectures"][locale] | escape }}</span></a></p>
       <h1 id="table-title"><span data-i18n="Linux ioctl requests">{{ labels["Linux ioctl requests"][locale] | escape }}</span></h1>
-      {% include abi-nav.html current='ioctl' %}
       <p class="abi-lede" data-abi-copy="ioctlLede">{{ labels["abi.ioctlLede"][locale] }}</p>
       <nav class="reference-links" aria-label='{{ labels["On this page"][locale] | escape }}' data-i18n-aria-label="On this page">
         <a href="#layout"><span data-i18n="Request-number layout">{{ labels["Request-number layout"][locale] | escape }}</span></a>

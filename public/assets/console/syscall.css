@@ -83,7 +83,10 @@
 .console-syscall .section-page .documentation { margin-top: 0; padding-top: 0; border-top: 0; }
 .console-syscall .section-page h1 { margin-bottom: 16px; font-size: var(--text-h1); }
 
-.console-syscall #reference { padding-top: 24px; }
+/* Every page starts the same way under the bar: its heading, 28px down. */
+.console-syscall #reference { padding-top: 28px; }
+.console-syscall .console-topbar__crumbs > a:not(.console-topbar__home) { color: var(--muted); text-decoration: none; }
+.console-syscall .console-topbar__crumbs > a:not(.console-topbar__home):hover { color: var(--accent); }
 .console-syscall .table-back { margin-bottom: 10px; font-size: var(--text-sm); }
 .console-syscall #table-title { margin-bottom: 20px; font-size: var(--text-h1); }
 .console-syscall .lookup-bar {
