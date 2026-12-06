@@ -59,6 +59,19 @@
         <p id="library-error" class="error" role="alert" hidden></p>
         <noscript><p><a href="{{ latest_table | relative_url }}"><span data-i18n="the x86-64 table as JSON">{{ labels["the x86-64 table as JSON"][locale] | escape }}</span></a></p></noscript>
       </section>
+      <section class="home-catalog home-reference" aria-labelledby="reference-sections-title">
+        <div class="home-catalog__header">
+          <h2 id="reference-sections-title"><span data-i18n="Reference sections">{{ labels["Reference sections"][locale] | escape }}</span></h2>
+        </div>
+        <div class="arch-list ref-list" role="list">
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/conventions/' | relative_url }}" data-static-page="conventions/"><strong>{% if locale == 1 %}Çağrı kuralları{% else %}Calling conventions{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}giriş komutu, yazmaçlar, hata bayrağı{% else %}entry instruction, registers, error flag{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/errno/' | relative_url }}" data-static-page="errno/"><strong>errno</strong><span class="ref-list__about">{% if locale == 1 %}hata numaraları ve adları{% else %}error numbers and names{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/signals/' | relative_url }}" data-static-page="signals/"><strong>{% if locale == 1 %}Sinyaller{% else %}Signals{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}sinyal numaraları, mimariye göre{% else %}signal numbers by architecture{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/ioctl/' | relative_url }}" data-static-page="ioctl/"><strong>ioctl</strong><span class="ref-list__about">{% if locale == 1 %}istek kodları ve yön bitleri{% else %}request codes and direction bits{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/json-api/' | relative_url }}" data-static-page="json-api/"><strong>JSON API</strong><span class="ref-list__about">{% if locale == 1 %}aynı veri, statik JSON olarak{% else %}the same data as static JSON{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/sources/' | relative_url }}" data-static-page="sources/"><strong>{% if locale == 1 %}Kaynaklar ve yöntem{% else %}Sources and method{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}tablolar nasıl derlenir, sınırları{% else %}how the tables are compiled, their limits{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+        </div>
+      </section>
     </div>
   </div>
 

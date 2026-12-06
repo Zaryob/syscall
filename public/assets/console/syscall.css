@@ -66,12 +66,16 @@
 .console-syscall .arch-list__bits, .console-syscall .arch-list__args { color: var(--muted) !important; }
 .console-syscall .arch-list__open { color: var(--accent); text-align: right; opacity: 0; transition: opacity .15s; }
 .console-syscall .arch-list__row:is(:hover, :focus-visible) .arch-list__open { opacity: 1; }
+.console-syscall .home-reference { margin-top: 40px; }
+.console-syscall .ref-list .arch-list__row { grid-template-columns: minmax(9rem, 16rem) minmax(0, 1fr) 1.5rem; }
+.console-syscall .ref-list__about { color: var(--muted); font-size: var(--text-xs); }
 @media (max-width: 760px) {
   .console-syscall .arch-list__head { display: none; }
   .console-syscall .arch-list__row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; padding: 10px 14px; }
   .console-syscall .arch-list__bits, .console-syscall .arch-list__open { display: none; }
   .console-syscall .arch-list__nr::before { content: "NR "; color: var(--muted); }
   .console-syscall .arch-list__args { grid-column: 1 / -1; font-size: var(--text-xs); }
+  .console-syscall .ref-list .arch-list__row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The bar under the site header comes from the shared theme. */

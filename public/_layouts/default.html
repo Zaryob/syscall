@@ -89,12 +89,17 @@
     <nav class="console-topbar__crumbs" aria-label="{% if document_lang == 'tr' %}Konum{% else %}Location{% endif %}"><a class="console-topbar__home" href="{{ top_prefix | append: '/' | relative_url }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{% if document_lang == 'tr' %}Ana sayfa{% else %}Home{% endif %}</span></a>{% if top_crumb != '' %}<span class="console-topbar__sep" aria-hidden="true">/</span><strong>{{ top_crumb }}</strong>{% endif %}</nav>
     <nav class="console-topbar__links" aria-label="{% if document_lang == 'tr' %}Başvuru bölümleri{% else %}Reference sections{% endif %}">
       <a class="console-topbar__link" href="{{ top_prefix | append: '/call/' | relative_url }}"{% if page.url contains '/call/' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Tüm çağrılar A–Z{% else %}All calls A–Z{% endif %}</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/conventions/' | relative_url }}"{% if page.section == 'conventions' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Çağrı kuralları{% else %}Conventions{% endif %}</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/errno/' | relative_url }}"{% if page.url contains '/errno/' %} aria-current="page"{% endif %}>errno</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/signals/' | relative_url }}"{% if page.url contains '/signals/' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Sinyaller{% else %}Signals{% endif %}</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/ioctl/' | relative_url }}"{% if page.url contains '/ioctl/' %} aria-current="page"{% endif %}>ioctl</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/json-api/' | relative_url }}"{% if page.section == 'api' %} aria-current="page"{% endif %}>JSON API</a>
-      <a class="console-topbar__link" href="{{ top_prefix | append: '/sources/' | relative_url }}"{% if page.section == 'sources' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Kaynaklar{% else %}Sources{% endif %}</a>
+      <details class="console-topbar__menu" data-console-topbar-menu>
+        <summary class="console-topbar__link">{% if document_lang == 'tr' %}Başvuru{% else %}Reference{% endif %}</summary>
+        <div class="console-topbar__menu-panel">
+          <a href="{{ top_prefix | append: '/conventions/' | relative_url }}"{% if page.section == 'conventions' %} aria-current="page"{% endif %}><span>{% if document_lang == 'tr' %}Çağrı kuralları{% else %}Calling conventions{% endif %}</span><small>{% if document_lang == 'tr' %}giriş komutu, yazmaçlar, hata bayrağı{% else %}entry instruction, registers, error flag{% endif %}</small></a>
+          <a href="{{ top_prefix | append: '/errno/' | relative_url }}"{% if page.url contains '/errno/' %} aria-current="page"{% endif %}><span>errno</span><small>{% if document_lang == 'tr' %}hata numaraları ve adları{% else %}error numbers and names{% endif %}</small></a>
+          <a href="{{ top_prefix | append: '/signals/' | relative_url }}"{% if page.url contains '/signals/' %} aria-current="page"{% endif %}><span>{% if document_lang == 'tr' %}Sinyaller{% else %}Signals{% endif %}</span><small>{% if document_lang == 'tr' %}sinyal numaraları, mimariye göre{% else %}signal numbers by architecture{% endif %}</small></a>
+          <a href="{{ top_prefix | append: '/ioctl/' | relative_url }}"{% if page.url contains '/ioctl/' %} aria-current="page"{% endif %}><span>ioctl</span><small>{% if document_lang == 'tr' %}istek kodları ve yön bitleri{% else %}request codes and direction bits{% endif %}</small></a>
+          <a href="{{ top_prefix | append: '/json-api/' | relative_url }}"{% if page.section == 'api' %} aria-current="page"{% endif %}><span>JSON API</span><small>{% if document_lang == 'tr' %}aynı veri, statik JSON olarak{% else %}the same data as static JSON{% endif %}</small></a>
+          <a href="{{ top_prefix | append: '/sources/' | relative_url }}"{% if page.section == 'sources' %} aria-current="page"{% endif %}><span>{% if document_lang == 'tr' %}Kaynaklar ve yöntem{% else %}Sources and method{% endif %}</span><small>{% if document_lang == 'tr' %}tablolar nasıl derlenir, sınırları{% else %}how the tables are compiled, their limits{% endif %}</small></a>
+        </div>
+      </details>
     </nav>
   </header>
   <main id="main"{% if page.bleed %} class="main--bleed"{% endif %} tabindex="-1">
