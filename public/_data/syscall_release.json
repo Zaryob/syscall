@@ -274,6 +274,8 @@
       "error_flag": "a3"
     }
   ],
+  "versions": 12,
+  "syscalls": 369,
   "abi_latest": "v7.3",
   "abi_updated": "2026-11-15"
 }

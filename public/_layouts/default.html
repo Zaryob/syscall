@@ -97,7 +97,7 @@
       <a class="console-topbar__link" href="{{ top_prefix | append: '/sources/' | relative_url }}"{% if page.section == 'sources' %} aria-current="page"{% endif %}>{% if document_lang == 'tr' %}Kaynaklar{% else %}Sources{% endif %}</a>
     </nav>
   </header>
-  <main id="main" tabindex="-1">
+  <main id="main"{% if page.bleed %} class="main--bleed"{% endif %} tabindex="-1">
 {{ content }}
   </main>
   {% capture footer_columns %}

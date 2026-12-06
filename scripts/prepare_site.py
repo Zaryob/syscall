@@ -102,6 +102,11 @@ def prepare():
         # Date of the active latest snapshot, used as the sitemap's lastmod.
         release['updated'] = json.loads(sources_path.read_bytes())['licensing']['generated_at'][:10]
     release['architectures'] = manifest['architectures']
+    # Figures for the landing page's summary row.
+    release['versions'] = len(manifest['versions'])
+    table_path = PUBLIC / 'data' / latest_path / 'x64.json'
+    if table_path.is_file():
+        release['syscalls'] = sum(1 for row in json.loads(table_path.read_bytes())['syscalls'] if row.get('status') != 'unimplemented')
     # The errno, signal and ioctl pages follow their own manifest (scripts/sync_abi.py).
     abi = abi_release()
     if abi:

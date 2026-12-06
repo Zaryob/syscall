@@ -502,10 +502,11 @@ function renderLibrary() {
     const kernel = manifest.versions.find(version => availableArchitectures(manifest, version).includes(arch.id));
     return [arch.id, esc(referenceURL({ arch: arch.id, kernel }))];
   }));
-  const byId = new Map(manifest.architectures.map(arch => [arch.id, arch]));
-  $('architecture-links').innerHTML = manifest.architectures.map(arch =>
-    `<li><a href="${links.get(arch.id)}"><span class="architecture-links__path">~/syscall/${esc(arch.id)}</span><strong>${esc(arch.label)}</strong><span class="architecture-links__abi"><code>${esc(byId.get(arch.id).instruction)}</code> · NR <code>${esc(arch.nr)}</code></span></a></li>`
-  ).join('');
+  for (const list of document.querySelectorAll('[data-architecture-bits]')) {
+    list.innerHTML = manifest.architectures.filter(arch => String(arch.bits) === list.dataset.architectureBits).map(arch =>
+      `<li><a href="${links.get(arch.id)}"><span class="architecture-links__path">~/syscall/${esc(arch.id)}</span><strong>${esc(arch.label)}</strong><span class="architecture-links__abi"><code>${esc(arch.instruction)}</code> · NR <code>${esc(arch.nr)}</code></span></a></li>`
+    ).join('');
+  }
   document.querySelectorAll('[data-static-page]').forEach(link => { link.href = staticPage(link.dataset.staticPage); });
 }
 window.addEventListener('zaryob:language', () => {
