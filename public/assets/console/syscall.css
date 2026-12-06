@@ -66,16 +66,31 @@
 .console-syscall .arch-list__bits, .console-syscall .arch-list__args { color: var(--muted) !important; }
 .console-syscall .arch-list__open { color: var(--accent); text-align: right; opacity: 0; transition: opacity .15s; }
 .console-syscall .arch-list__row:is(:hover, :focus-visible) .arch-list__open { opacity: 1; }
-.console-syscall .home-reference { margin-top: 40px; }
-.console-syscall .ref-list .arch-list__row { grid-template-columns: minmax(9rem, 16rem) minmax(0, 1fr) 1.5rem; }
-.console-syscall .ref-list__about { color: var(--muted); font-size: var(--text-xs); }
+.console-syscall .home-reference { margin-top: 48px; }
+/* Reference sections on the landing page: one terminal panel each, showing real rows. */
+.console-syscall .showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 14px; }
+.console-syscall .showcase__panel { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .18s ease, transform .15s ease; }
+.console-syscall .showcase__panel:hover, .console-syscall .showcase__panel:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.console-syscall .showcase__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); font: var(--text-xs)/1.5 var(--font-mono); color: var(--muted); }
+.console-syscall .showcase__head strong { color: var(--accent); font: 600 var(--text-base)/1.4 var(--font-mono); }
+.console-syscall .showcase__panel:hover .showcase__head span { color: var(--accent); }
+.console-syscall .showcase__screen { flex: 1; display: grid; align-content: start; gap: 6px; padding: 14px 16px; font: var(--text-sm)/1.5 var(--font-mono); }
+.console-syscall .showcase__row { display: flex; align-items: baseline; gap: 12px; min-width: 0; white-space: nowrap; }
+.console-syscall .showcase__row b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.console-syscall .showcase__nr { flex: 0 0 3ch; color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+.console-syscall .showcase__nr--wide { flex-basis: 7ch; text-align: left; }
+.console-syscall .showcase__dim { flex: 0 0 auto; min-width: 3ch; overflow: hidden; color: var(--muted); font-size: var(--text-xs); text-overflow: ellipsis; }
+.console-syscall .showcase__row b + .showcase__dim { flex: 0 1 auto; }
+.console-syscall .showcase__bits { display: flex; margin-bottom: 4px; border: 1px solid var(--line); font-size: var(--text-xs); }
+.console-syscall .showcase__bits .bit-ruler__field { min-height: 40px; }
+.console-syscall .showcase__bits .bit-ruler__field:first-child { border-left: 0; }
+.console-syscall .showcase__foot { padding: 10px 16px 12px; border-top: 1px dashed var(--line); color: var(--muted); font: var(--text-xs)/1.55 var(--font-prose); }
 @media (max-width: 760px) {
   .console-syscall .arch-list__head { display: none; }
   .console-syscall .arch-list__row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; padding: 10px 14px; }
   .console-syscall .arch-list__bits, .console-syscall .arch-list__open { display: none; }
   .console-syscall .arch-list__nr::before { content: "NR "; color: var(--muted); }
   .console-syscall .arch-list__args { grid-column: 1 / -1; font-size: var(--text-xs); }
-  .console-syscall .ref-list .arch-list__row { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The bar under the site header comes from the shared theme. */
@@ -420,12 +435,25 @@
 .console-syscall .abi-table td code { overflow-wrap: anywhere; }
 .console-syscall .abi-difference { display: block; }
 .console-syscall .abi-difference [title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
-.console-syscall .bit-layout { display: flex; max-width: 46rem; margin: 0 0 14px; border: 1px solid var(--line); font-size: var(--text-xs); overflow-x: auto; }
-.console-syscall .bit-layout > div { flex: var(--bits) 0 auto; min-width: max-content; padding: 8px 9px; background: var(--surface); white-space: nowrap; }
-.console-syscall .bit-layout span { display: block; }
+/* Request-number ruler: two 16-bit rows with the bit numbers above the fields, as wire draws headers. */
+.console-syscall .bit-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; max-width: 60rem; margin: 0 0 16px; font: var(--text-xs)/1.4 var(--font-mono); }
+.console-syscall .bit-ruler__row { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: auto auto; border: 1px solid var(--line); background: var(--surface); }
+.console-syscall .bit-ruler__row + .bit-ruler__row { border-left: 0; }
+.console-syscall .bit-ruler__bit { grid-row: 1; padding: 4px 0; border-bottom: 1px solid var(--line); border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); color: var(--muted); font-size: .6875rem; text-align: center; font-variant-numeric: tabular-nums; }
+.console-syscall .bit-ruler__bit:first-child { border-left: 0; }
+.console-syscall .bit-ruler__bit--octet { color: var(--ink); font-weight: 600; }
+.console-syscall .bit-ruler__field { --field: var(--accent); grid-row: 2; display: grid; align-content: center; justify-items: center; gap: 1px; min-width: 0; min-height: 52px; padding: 6px 4px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--field) 10%, var(--surface)); text-align: center; overflow: hidden; }
+.console-syscall .bit-ruler__field:nth-child(17) { border-left: 0; }
+.console-syscall .bit-ruler__field strong { color: var(--field); font-weight: 600; white-space: nowrap; }
+.console-syscall .bit-ruler__field small { color: var(--muted); font-size: .6875rem; }
+.console-syscall .bit-ruler__field--size { --field: var(--info); }
+.console-syscall .bit-ruler__field--type { --field: var(--success); }
+.console-syscall .bit-ruler__field--nr { --field: var(--danger); }
 .console-syscall .abi-table.layout-table tbody th { white-space: nowrap; }
-.console-syscall .bit-layout > div + div { border-inline-start: 1px solid var(--line); }
-.console-syscall .bit-layout strong { display: block; color: var(--accent); font-weight: 500; }
+@media (max-width: 760px) {
+  .console-syscall .bit-layout { grid-template-columns: minmax(0, 1fr); }
+  .console-syscall .bit-ruler__row + .bit-ruler__row { border-left: 1px solid var(--line); }
+}
 .console-syscall .decoder-form { max-width: 32rem; margin-bottom: 14px; }
 .console-syscall .decoder-form > label { display: block; margin-bottom: 6px; font-size: var(--text-sm); font-weight: 500; }
 .console-syscall .decoder-form .small { margin: 6px 0 0; }
@@ -512,3 +540,20 @@
 .console-syscall .static-abi-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 0; background: none; color: var(--accent); font: 600 var(--text-sm)/1.5 var(--font-mono); text-decoration: none; transform: none; }
 .console-syscall .static-abi-list a:hover { border-color: var(--accent); }
 .console-syscall .static-abi-list .small { color: var(--muted); font-size: var(--text-xs); font-weight: 400; }
+
+/* errno, signal and ioctl tables: the number leads in amber, the name carries the row, the source
+   is a file name and line, and the default action of a signal is a small tag. */
+.console-syscall .abi-table .abi-number { color: var(--accent); font-weight: 500; text-align: right; width: 1%; padding-right: 18px; }
+.console-syscall .abi-table:has(tbody > tr > td.abi-number:first-child) thead th:first-child { text-align: right; padding-right: 18px; }
+.console-syscall .abi-table .abi-number:not(:first-child) { text-align: left; width: auto; }
+.console-syscall .abi-table tbody th code { color: var(--ink); font-weight: 600; }
+.console-syscall .abi-table .abi-source { width: 1%; min-width: 0; white-space: nowrap; overflow-wrap: normal; }
+.console-syscall .abi-table .abi-source a { color: var(--muted); }
+.console-syscall .abi-table .abi-source a:hover { color: var(--accent); }
+.console-syscall .abi-source__line { color: var(--accent); }
+.console-syscall .abi-table--no-3 :is(th, td):nth-child(3), .console-syscall .abi-table--no-4 :is(th, td):nth-child(4), .console-syscall .abi-table--no-5 :is(th, td):nth-child(5) { display: none; }
+.console-syscall .abi-action { --tone: var(--muted); display: inline-block; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line)); border-radius: 2px; background: color-mix(in srgb, var(--tone) 10%, transparent); color: var(--tone); font-size: var(--text-xs); white-space: nowrap; }
+.console-syscall .abi-action--terminate { --tone: var(--danger); }
+.console-syscall .abi-action--coredump { --tone: var(--warning); }
+.console-syscall .abi-action--stop { --tone: var(--info); }
+.console-syscall .abi-action--continue { --tone: var(--success); }

@@ -59,17 +59,45 @@
         <p id="library-error" class="error" role="alert" hidden></p>
         <noscript><p><a href="{{ latest_table | relative_url }}"><span data-i18n="the x86-64 table as JSON">{{ labels["the x86-64 table as JSON"][locale] | escape }}</span></a></p></noscript>
       </section>
+      {% assign show = site.data.syscall_release.showcase %}
+      {% assign arch_count = site.data.syscall_release.architectures | size %}
+      {% assign x64 = site.data.syscall_release.architectures | where: 'id', 'x64' | first %}
       <section class="home-catalog home-reference" aria-labelledby="reference-sections-title">
         <div class="home-catalog__header">
           <h2 id="reference-sections-title"><span data-i18n="Reference sections">{{ labels["Reference sections"][locale] | escape }}</span></h2>
+          <p class="small">{% if locale == 1 %}Sistem çağrısının çevresindeki her şey: dönen hata, gelen sinyal, ioctl’ün paketlediği numara ve çağrının yazmaçlara nasıl konduğu. Paneller x86-64 tablolarından gerçek satırlar gösterir.{% else %}Everything around a system call: the error it returns, the signal that arrives, the number ioctl packs, and how the call is placed in registers. The panels show real rows from the x86-64 tables.{% endif %}</p>
         </div>
-        <div class="arch-list ref-list" role="list">
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/conventions/' | relative_url }}" data-static-page="conventions/"><strong>{% if locale == 1 %}Çağrı kuralları{% else %}Calling conventions{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}giriş komutu, yazmaçlar, hata bayrağı{% else %}entry instruction, registers, error flag{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/errno/' | relative_url }}" data-static-page="errno/"><strong>errno</strong><span class="ref-list__about">{% if locale == 1 %}hata numaraları ve adları{% else %}error numbers and names{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/signals/' | relative_url }}" data-static-page="signals/"><strong>{% if locale == 1 %}Sinyaller{% else %}Signals{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}sinyal numaraları, mimariye göre{% else %}signal numbers by architecture{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/ioctl/' | relative_url }}" data-static-page="ioctl/"><strong>ioctl</strong><span class="ref-list__about">{% if locale == 1 %}istek kodları ve yön bitleri{% else %}request codes and direction bits{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/json-api/' | relative_url }}" data-static-page="json-api/"><strong>JSON API</strong><span class="ref-list__about">{% if locale == 1 %}aynı veri, statik JSON olarak{% else %}the same data as static JSON{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
-          <a role="listitem" class="arch-list__row" href="{{ edition_prefix | append: '/sources/' | relative_url }}" data-static-page="sources/"><strong>{% if locale == 1 %}Kaynaklar ve yöntem{% else %}Sources and method{% endif %}</strong><span class="ref-list__about">{% if locale == 1 %}tablolar nasıl derlenir, sınırları{% else %}how the tables are compiled, their limits{% endif %}</span><span class="arch-list__open" aria-hidden="true">→</span></a>
+        <div class="showcase">
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/errno/' | relative_url }}" data-static-page="errno/">
+            <span class="showcase__head"><strong>errno</strong><span>{% if locale == 1 %}{{ show.errno.count }} hata numarası{% else %}{{ show.errno.count }} error numbers{% endif %} →</span></span>
+            <span class="showcase__screen">{% for row in show.errno.rows %}<span class="showcase__row"><span class="showcase__nr">{{ row.number }}</span><b>{{ row.name }}</b><span class="showcase__dim" lang="en">{{ row.text | escape }}</span></span>{% endfor %}</span>
+            <span class="showcase__foot">{% if locale == 1 %}Ad, numara ya da çekirdek açıklamasıyla ara; mimariler arası farkları gör.{% else %}Search by name, number or kernel comment; see where architectures differ.{% endif %}</span>
+          </a>
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/signals/' | relative_url }}" data-static-page="signals/">
+            <span class="showcase__head"><strong>{% if locale == 1 %}Sinyaller{% else %}Signals{% endif %}</strong><span>{% if locale == 1 %}{{ show.signals.count }} sinyal{% else %}{{ show.signals.count }} signals{% endif %} →</span></span>
+            <span class="showcase__screen">{% for row in show.signals.rows %}<span class="showcase__row"><span class="showcase__nr">{{ row.number }}</span><b>{{ row.name }}</b><span class="abi-action abi-action--{{ row.action }}">{% if row.action == 'terminate' %}{% if locale == 1 %}sonlandır{% else %}terminate{% endif %}{% elsif row.action == 'coredump' %}{% if locale == 1 %}bellek dökümü{% else %}core dump{% endif %}{% else %}{{ row.action }}{% endif %}</span></span>{% endfor %}</span>
+            <span class="showcase__foot">{% if locale == 1 %}Her sinyalin numarası ve çekirdekte belgelenen varsayılan eylemi.{% else %}Each signal’s number and the default action the kernel documents.{% endif %}</span>
+          </a>
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/ioctl/' | relative_url }}" data-static-page="ioctl/">
+            <span class="showcase__head"><strong>ioctl</strong><span>{% if locale == 1 %}{{ show.ioctl.count }} komut{% else %}{{ show.ioctl.count }} commands{% endif %} →</span></span>
+            <span class="showcase__screen"><span class="showcase__bits" aria-hidden="true">{% for field in show.ioctl.fields %}<span class="bit-ruler__field bit-ruler__field--{{ field.name }}" style="flex:{{ field.bits }} 1 0"><strong>{{ field.name }}</strong><small>{{ field.bits }}</small></span>{% endfor %}</span>{% for row in show.ioctl.rows %}<span class="showcase__row"><span class="showcase__nr showcase__nr--wide">{{ row.value }}</span><b>{{ row.name }}</b></span>{% endfor %}</span>
+            <span class="showcase__foot">{% if locale == 1 %}32 bitlik istek numarasını alanlarına ayır; bir numarayı çöz.{% else %}Split the 32-bit request number into its fields; decode a number.{% endif %}</span>
+          </a>
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/conventions/' | relative_url }}">
+            <span class="showcase__head"><strong>{% if locale == 1 %}Çağrı kuralları{% else %}Calling conventions{% endif %}</strong><span>{% if locale == 1 %}{{ arch_count }} ABI{% else %}{{ arch_count }} ABIs{% endif %} →</span></span>
+            <span class="showcase__screen"><span class="showcase__row"><span class="showcase__dim">mov</span><b>{{ x64.nr }}, 257</b><span class="showcase__dim">; openat</span></span><span class="showcase__row"><span class="showcase__dim">arg</span><b>{{ x64.registers | join: ' ' }}</b></span><span class="showcase__row"><span class="showcase__dim">→</span><b>{{ x64.instruction }}</b></span><span class="showcase__row"><span class="showcase__dim">ret</span><b>{{ x64.result }}</b></span></span>
+            <span class="showcase__foot">{% if locale == 1 %}Giriş komutu, numara ve dönüş yazmacı, argüman sırası, hata bayrağı.{% else %}Entry instruction, number and return registers, argument order, error flag.{% endif %}</span>
+          </a>
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/json-api/' | relative_url }}">
+            <span class="showcase__head"><strong>JSON API</strong><span>{% if locale == 1 %}anahtar yok{% else %}no key{% endif %} →</span></span>
+            <span class="showcase__screen"><span class="showcase__row"><span class="showcase__dim">GET</span><b>/api/v1/index.json</b></span><span class="showcase__row"><span class="showcase__dim">GET</span><b>/api/v1/architectures.json</b></span><span class="showcase__row"><span class="showcase__dim">GET</span><b>/api/v1/versions.json</b></span><span class="showcase__row"><span class="showcase__dim">GET</span><b>/data/{version}/{arch}.json</b></span></span>
+            <span class="showcase__foot">{% if locale == 1 %}Aynı veri statik JSON dosyaları olarak; hesap ya da sunucu gerekmez.{% else %}The same data as static JSON files; no account or server needed.{% endif %}</span>
+          </a>
+          <a class="showcase__panel" href="{{ edition_prefix | append: '/sources/' | relative_url }}">
+            <span class="showcase__head"><strong>{% if locale == 1 %}Kaynaklar ve yöntem{% else %}Sources and method{% endif %}</strong><span>{% if locale == 1 %}{{ site.data.syscall_release.versions }} sürüm{% else %}{{ site.data.syscall_release.versions }} releases{% endif %} →</span></span>
+            <span class="showcase__screen"><span class="showcase__row"><span class="showcase__dim">$</span><b>sync_kernel.py --refs {{ latest_kernel }}</b></span><span class="showcase__row"><span class="showcase__dim">tbl</span><b>{{ x64.table | split: '/' | last }}</b></span><span class="showcase__row"><span class="showcase__dim">hdr</span><b>include/linux/syscalls.h</b></span><span class="showcase__row"><span class="showcase__dim">sha</span><b>sources.json</b></span></span>
+            <span class="showcase__foot">{% if locale == 1 %}Tablolar çekirdek kaynağından nasıl derlenir, sağlama toplamları ve sınırlar.{% else %}How the tables are compiled from kernel source, their checksums and limits.{% endif %}</span>
+          </a>
         </div>
       </section>
     </div>

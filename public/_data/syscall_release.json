@@ -277,5 +277,92 @@
   "versions": 12,
   "syscalls": 369,
   "abi_latest": "v7.3",
-  "abi_updated": "2026-11-15"
+  "abi_updated": "2026-11-15",
+  "showcase": {
+    "errno": {
+      "count": 136,
+      "rows": [
+        {
+          "number": 2,
+          "name": "ENOENT",
+          "text": "No such file or directory"
+        },
+        {
+          "number": 11,
+          "name": "EAGAIN",
+          "text": "Try again"
+        },
+        {
+          "number": 13,
+          "name": "EACCES",
+          "text": "Permission denied"
+        },
+        {
+          "number": 22,
+          "name": "EINVAL",
+          "text": "Invalid argument"
+        }
+      ]
+    },
+    "signals": {
+      "count": 34,
+      "rows": [
+        {
+          "number": 2,
+          "name": "SIGINT",
+          "action": "terminate"
+        },
+        {
+          "number": 9,
+          "name": "SIGKILL",
+          "action": "terminate"
+        },
+        {
+          "number": 11,
+          "name": "SIGSEGV",
+          "action": "coredump"
+        },
+        {
+          "number": 15,
+          "name": "SIGTERM",
+          "action": "terminate"
+        }
+      ]
+    },
+    "ioctl": {
+      "count": 165,
+      "fields": [
+        {
+          "name": "dir",
+          "bits": 2
+        },
+        {
+          "name": "size",
+          "bits": 14
+        },
+        {
+          "name": "type",
+          "bits": 8
+        },
+        {
+          "name": "nr",
+          "bits": 8
+        }
+      ],
+      "rows": [
+        {
+          "name": "TCGETS",
+          "value": "0x5401"
+        },
+        {
+          "name": "TIOCGWINSZ",
+          "value": "0x5413"
+        },
+        {
+          "name": "FIONREAD",
+          "value": "0x541B"
+        }
+      ]
+    }
+  }
 }

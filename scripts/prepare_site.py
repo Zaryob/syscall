@@ -44,6 +44,32 @@ def abi_release():
     return json.loads((PUBLIC / 'data/abi' / json.loads(manifest_path.read_bytes())['latest'] / 'sources.json').read_bytes())
 
 
+def abi_showcase(kernel):
+    """Real rows for the landing page's reference panels, read from the published x86-64 tables."""
+    folder = PUBLIC / 'data/abi' / kernel
+    errno = json.loads((folder / 'errno.json').read_bytes())
+    signals = json.loads((folder / 'signals.json').read_bytes())
+    ioctl = json.loads((folder / 'ioctl.json').read_bytes())
+    errors = errno['tables'][errno['architectures']['x64']['table']]['entries']
+    signal_rows = signals['tables'][signals['architectures']['x64']['table']]['entries']
+    actions = signals['default_actions']['signals']
+    commands = ioctl['commands'][ioctl['architectures']['x64']['commands']]['entries']
+    fields = ioctl['encodings'][ioctl['architectures']['x64']['encoding']]['fields']
+    pick = lambda rows, names: [row for name in names for row in rows if row['name'] == name]
+    return {
+        'errno': {'count': len(errors), 'rows': [
+            {'number': row['number'], 'name': row['name'], 'text': row.get('comment') or ''}
+            for row in pick(errors, ['ENOENT', 'EAGAIN', 'EACCES', 'EINVAL'])]},
+        'signals': {'count': len(signal_rows), 'rows': [
+            {'number': row['number'], 'name': row['name'], 'action': actions.get(row['name'], {}).get('action', '')}
+            for row in pick(signal_rows, ['SIGINT', 'SIGKILL', 'SIGSEGV', 'SIGTERM'])]},
+        'ioctl': {'count': len(commands),
+                  'fields': [{'name': name, 'bits': field['bits']} for name, field in sorted(fields.items(), key=lambda item: -item[1]['shift'])],
+                  'rows': [{'name': row['name'], 'value': '0x{:04X}'.format(row['value'])}
+                           for row in pick(commands, ['TCGETS', 'TIOCGWINSZ', 'FIONREAD']) if row.get('value') is not None]},
+    }
+
+
 def abi_search_entries(abi):
     """One search result per errno, signal and ioctl command name, linking to its page."""
     if not abi:
@@ -111,6 +137,7 @@ def prepare():
     abi = abi_release()
     if abi:
         release.update(abi_latest=abi['kernel'], abi_updated=abi['licensing']['generated_at'][:10])
+        release['showcase'] = abi_showcase(abi['kernel'])
     release_data.write_text(json.dumps(release, indent=2, ensure_ascii=False) + '\n')
     api = PUBLIC / 'api/v1'
     api.mkdir(parents=True, exist_ok=True)

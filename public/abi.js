@@ -27,6 +27,13 @@ async function getJSON(url) {
 }
 const releasePath = file => sitePath(`data/abi/${release}/${file}`);
 const sourceLink = source => `<a href="${esc(sourceURL(data, source, releasePath('')))}">${esc(source.path)}${source.line ? `:${source.line}` : ''}</a>`;
+// Table cells name the file and line; the full path is the link's title and its target.
+const sourceCell = source => `<td class="abi-source"><a href="${esc(sourceURL(data, source, releasePath('')))}" title="${esc(source.path)}${source.line ? `:${source.line}` : ''}">${esc(source.path.split('/').pop())}${source.line ? `<span class="abi-source__line">:${source.line}</span>` : ''}</a></td>`;
+// A column with nothing in it for this architecture is dropped rather than filled with dashes.
+function hideEmptyColumns(columns) {
+  const table = $('rows').closest('table');
+  for (const [index, empty] of Object.entries(columns)) table.classList.toggle(`abi-table--no-${index}`, empty);
+}
 const kernelText = text => `<span lang="en">${esc(text)}</span>`;
 const labelOf = arch => data.architectures[arch].label;
 
@@ -108,7 +115,8 @@ function renderErrno() {
   const rows = tableRows(data, state.arch);
   const visible = searchRows(rows, state.query);
   $('rows').innerHTML = visible.map(row => `<tr><td class="abi-number">${row.number}</td>${nameCell(row)}${commentCell(row)}
-    <td>${elsewhereHTML(row)}</td><td class="abi-source">${sourceLink(row.source)}</td></tr>`).join('');
+    <td>${elsewhereHTML(row)}</td>${sourceCell(row.source)}</tr>`).join('');
+  hideEmptyColumns({ 3: rows.every(row => !row.comment), 4: rows.every(row => !row.elsewhere.length) });
   setResults(visible.length, rows.length);
   $('arch-note').innerHTML = headerNote(['errno.h']);
 }
@@ -116,7 +124,7 @@ function renderErrno() {
 function actionHTML(action) {
   const text = copy();
   if (!action) return `<span class="muted">${esc(text.noAction)}</span>`;
-  return `${esc(text.actions[action.action] ?? action.action)}${action.markers.map(marker => ` <a href="#action-note-${marker === '+' ? 'always' : 'job-control'}">(${esc(marker)})</a>`).join('')}`;
+  return `<span class="abi-action abi-action--${esc(action.action)}">${esc(text.actions[action.action] ?? action.action)}</span>${action.markers.map(marker => ` <a href="#action-note-${marker === '+' ? 'always' : 'job-control'}">(${esc(marker)})</a>`).join('')}`;
 }
 
 function renderSignals() {
@@ -124,7 +132,8 @@ function renderSignals() {
   const rows = tableRows(data, state.arch);
   const visible = searchRows(rows, state.query, row => [row.name, row.alias_of, row.comment, defaultAction(data, row)?.action]);
   $('rows').innerHTML = visible.map(row => `<tr><td class="abi-number">${row.number}</td>${nameCell(row)}<td>${actionHTML(defaultAction(data, row))}</td>
-    ${commentCell(row)}<td>${elsewhereHTML(row)}</td><td class="abi-source">${sourceLink(row.source)}</td></tr>`).join('');
+    ${commentCell(row)}<td>${elsewhereHTML(row)}</td>${sourceCell(row.source)}</tr>`).join('');
+  hideEmptyColumns({ 4: rows.every(row => !row.comment), 5: rows.every(row => !row.elsewhere.length) });
   setResults(visible.length, rows.length);
   $('arch-note').innerHTML = headerNote(['signal.h']);
   const { realtime } = archTable(data, state.arch);
@@ -148,9 +157,17 @@ function renderLayout() {
   const fields = ioctlFields(encoding);
   const labels = { dir: t('Direction'), size: t('Size'), type: t('Type'), nr: t('Sequence number') };
   $('layout-intro').innerHTML = `${esc(text.layoutIntro(labelOf(state.arch), Object.fromEntries(fields.map(field => [field.name, field.bits]))))} ${headerNote(['ioctl.h'])}`;
-  $('bit-layout').innerHTML = fields.map(field => `<div style="--bits:${field.bits}"><strong>${esc(labels[field.name])}</strong><span>${esc(text.bitRange(field.high, field.low))}</span></div>`).join('');
+  // A 32-bit ruler in two 16-bit rows, most significant bit on the left; a field crossing bit 16 is drawn in both.
+  $('bit-layout').innerHTML = [[31, 16], [15, 0]].map(([top, bottom]) => {
+    const numbers = Array.from({ length: 16 }, (_, index) => `<span class="bit-ruler__bit${(top - index) % 8 === 7 ? ' bit-ruler__bit--octet' : ''}">${top - index}</span>`).join('');
+    const cells = fields.filter(field => field.high >= bottom && field.low <= top).map(field => {
+      const high = Math.min(field.high, top), low = Math.max(field.low, bottom);
+      return `<span class="bit-ruler__field bit-ruler__field--${esc(field.name)}" style="grid-column:${top - high + 1} / span ${high - low + 1}"><strong>${esc(labels[field.name])}</strong><small>${field.bits} bit</small></span>`;
+    }).join('');
+    return `<div class="bit-ruler__row">${numbers}${cells}</div>`;
+  }).join('');
   $('layout-rows').innerHTML = fields.map(field => `<tr><th scope="row">${esc(labels[field.name])} <code>${esc(field.name)}</code></th><td class="abi-number">${field.bits}</td>
-    <td>${esc(text.bitRange(field.high, field.low))}</td><td class="abi-source">${sourceLink(field.source)}</td></tr>`).join('');
+    <td>${esc(text.bitRange(field.high, field.low))}</td>${sourceCell(field.source)}</tr>`).join('');
   $('direction-values').innerHTML = `${esc(text.directionValues)} ${['none', 'write', 'read'].map(name =>
     `<code>_IOC_${name.toUpperCase()}</code> = ${encoding.directions[name].value} (${esc(text.directions[name])})`).join(' · ')}. ${esc(text.directionHelp)}`;
 }
@@ -170,7 +187,7 @@ function renderCommands() {
   const visible = searchRows(rows, state.query, commandTexts, row => row.value);
   const sets = copy().sets;
   $('rows').innerHTML = visible.map(row => `<tr>${nameCell(row)}<td class="abi-number">${commandValue(row)}</td><td>${commandEncoding(row)}</td>
-    <td>${esc(sets[row.set] ?? row.set)}</td>${commentCell(row)}<td class="abi-source">${sourceLink(row.source)}</td></tr>`).join('');
+    <td>${esc(sets[row.set] ?? row.set)}</td>${commentCell(row)}${sourceCell(row.source)}</tr>`).join('');
   setResults(visible.length, rows.length);
 }
 
