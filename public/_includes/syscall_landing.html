@@ -16,7 +16,6 @@
     <div class="home-hero console-hero">
       <div class="console-hero__inner">
         <div class="console-hero__copy">
-          <div class="home-badge"><span class="tiny-dot" aria-hidden="true"></span><span>Linux {{ latest_kernel | remove_first: 'v' }} · {% if locale == 1 %}Çekirdek Kaynaklı Sistem Çağrısı Başvurusu{% else %}Kernel-Sourced System Call Reference{% endif %}</span></div>
           <h1 id="title" class="home-title console-hero__title">Syscall<span class="console-sr-only"> — <span data-i18n="Linux System Call Reference">{{ labels["Linux System Call Reference"][locale] | escape }}</span></span></h1>
           <p class="home-lead console-hero__lead"><span data-i18n="System call numbers, C signatures, and calling conventions, collected directly from Linux source.">{{ labels["System call numbers, C signatures, and calling conventions, collected directly from Linux source."][locale] | escape }}</span></p>
           <form class="home-search-wrap" role="search" action="{{ edition_prefix | append: '/' | relative_url }}" method="get">
@@ -62,7 +61,7 @@
         {% for bits in bit_groups %}{% assign bit_number = bits | plus: 0 %}
         <section class="arch-group arch-group--{{ bits }}" aria-labelledby="arch-group-{{ bits }}">
           <h3 id="arch-group-{{ bits }}" class="arch-group__heading"><span class="arch-group__indicator" aria-hidden="true"></span>{% if bits == '64' %}{% if locale == 1 %}64 bit ABI’ler{% else %}64-bit ABIs{% endif %}{% else %}{% if locale == 1 %}32 bit ABI’ler{% else %}32-bit ABIs{% endif %}{% endif %} <span class="arch-group__note">{% if bits == '64' %}{% if locale == 1 %}ARG1–ARG6 yazmaç başlıklarıyla{% else %}with ARG1–ARG6 register headings{% endif %}{% else %}{% if locale == 1 %}64 bit değerler yazmaç çifti kullanabilir{% else %}64-bit values may take a register pair{% endif %}{% endif %}</span></h3>
-          <ul class="architecture-links" data-architecture-bits="{{ bits }}">{% for arch in site.data.syscall_release.architectures %}{% if arch.bits == bit_number %}<li><a data-static-page="arch/{{ arch.id }}/" href="{{ edition_prefix | append: '/arch/' | append: arch.id | append: '/' | relative_url }}"><span class="architecture-links__path">~/syscall/{{ arch.id }}</span><strong>{{ arch.label }}</strong><span class="architecture-links__abi"><code>{{ arch.instruction }}</code> · NR <code>{{ arch.nr }}</code></span></a></li>{% endif %}{% endfor %}</ul>
+          <ul class="architecture-links" data-architecture-bits="{{ bits }}">{% for arch in site.data.syscall_release.architectures %}{% if arch.bits == bit_number %}<li><a data-static-page="arch/{{ arch.id }}/" href="{{ edition_prefix | append: '/arch/' | append: arch.id | append: '/' | relative_url }}"><strong>{{ arch.label }}</strong><span class="architecture-links__abi"><code>{{ arch.instruction }}</code> · NR <code>{{ arch.nr }}</code></span></a></li>{% endif %}{% endfor %}</ul>
         </section>
         {% endfor %}
         <p id="library-error" class="error" role="alert" hidden></p>

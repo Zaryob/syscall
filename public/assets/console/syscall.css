@@ -16,8 +16,6 @@
 .console-syscall > main.main--bleed { max-width: none; padding-inline: 0; }
 .console-syscall .main--bleed > #reference, .console-syscall .home-body { max-width: var(--shell-width); margin-inline: auto; padding-inline: var(--gutter); }
 .console-syscall .home-body { padding-bottom: 56px; }
-.console-syscall .home-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 4px 14px; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--accent) 8%, var(--paper)); color: var(--accent); font: var(--text-xs)/1.5 var(--font-mono); }
-.console-syscall .tiny-dot { display: inline-block; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
 .console-syscall .home-lead.console-hero__lead { max-width: 38rem; margin: 16px 0 0; color: var(--muted); font: 400 var(--text-prose)/1.6 var(--font-prose); }
 .console-syscall .home-search-wrap { max-width: 40rem; margin: 26px 0 0; }
 .console-syscall .home-search-box { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border: 1px solid var(--control-border); border-radius: 3px; background: var(--surface); transition: border-color .15s, box-shadow .15s; }
@@ -46,7 +44,6 @@
 .console-syscall .architecture-links a { display: grid; gap: 4px; min-height: 44px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--group); border-radius: 4px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .18s ease, transform .15s ease; }
 .console-syscall .architecture-links a:hover { border-color: var(--group); transform: translateY(-1px); }
 .console-syscall .architecture-links a:hover strong { color: var(--group); }
-.console-syscall .architecture-links__path { color: var(--group); font: var(--text-xs)/1.4 var(--font-mono); }
 .console-syscall .architecture-links strong { font: 600 var(--text-sm)/1.45 var(--font-mono); }
 .console-syscall .architecture-links__abi { color: var(--muted); font: var(--text-xs)/1.4 var(--font-mono); }
 .console-syscall .architecture-links__abi code { color: var(--ink); background: none; padding: 0; border: 0; }
