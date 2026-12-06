@@ -290,9 +290,9 @@ body.console-site, body.pin-atlas-site { margin: 0; background: var(--paper); co
 @media (max-width: 560px) { .suite-footer__inner { padding: 24px 16px 12px; } }
 @media print { .suite-footer { display: none; } }
 /* Section bar under the site header, shared by wire, syscall and Pin Atlas: one primary entry,
-   the location, then the section's own links. Every site narrows the same way: below 1024px the
-   location drops to its own row and four or more links become a second row that scrolls sideways;
-   on a phone the links always take the second row. */
+   the location, then the section's own links. Every site narrows the same way: the location
+   line goes below 900px, and on a phone the bar is the primary entry with its link beside it,
+   or two or three links on one row beneath. */
 .console-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 54px; padding: 8px var(--gutter); border-bottom: 1px solid var(--line); background: var(--paper); font-family: var(--font-mono); }
 .console-topbar :is(.console-topbar__primary, .console-topbar__link) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: auto; max-width: none; margin: 0; border: 1px solid var(--control-border); border-radius: 3px; font: 400 var(--text-xs)/1.5 var(--font-mono); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .console-topbar .console-topbar__primary { flex: 0 0 auto; min-height: 38px; padding: 7px 14px; border-color: var(--accent); background: var(--accent); color: var(--paper); font-size: var(--text-sm); font-weight: 500; }
@@ -306,8 +306,10 @@ body.console-site, body.pin-atlas-site { margin: 0; background: var(--paper); co
 .console-topbar :is(.console-topbar__primary, .console-topbar__link, .console-topbar__home):focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .console-topbar .console-topbar__primary:focus-visible { outline-color: var(--paper); }
 .console-topbar :is(.console-topbar__primary, .console-topbar__link, .console-topbar__home) svg { width: 15px; height: 15px; flex-shrink: 0; }
-.console-topbar__crumbs { flex: 1 1 12rem; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-xs); white-space: nowrap; }
-.console-topbar__crumbs > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.console-topbar__crumbs { flex: 1 1 0; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-xs); white-space: nowrap; }
+/* Only the page's own name gives way when the line is short. */
+.console-topbar__crumbs > * { flex-shrink: 0; }
+.console-topbar__crumbs > strong { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .console-topbar__crumbs > strong { color: var(--ink); font-weight: 500; }
 .console-topbar .console-topbar__home { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 36px; color: var(--muted); text-decoration: none; }
 .console-topbar .console-topbar__home:hover { color: var(--accent); }
@@ -333,21 +335,28 @@ body.console-site, body.pin-atlas-site { margin: 0; background: var(--paper); co
   .console-topbar__menu-panel { top: 100%; right: var(--gutter); left: var(--gutter); width: auto; min-width: 0; max-width: none; }
 }
 @media (max-width: 1023px) {
-  .console-topbar__crumbs { order: 3; flex: 1 1 100%; }
-  /* A lone "Home" link is not worth a row of its own. */
-  .console-topbar__crumbs:not(:has(.console-topbar__sep:not([hidden]))) { display: none; }
   /* Four or more links no longer fit beside the primary entry: they take the next row as one line
-     that scrolls sideways, faded at its right edge to show there is more. The end padding lets
-     the last link clear the fade. */
-  .console-topbar__links:has(> :nth-child(4)) { flex: 1 1 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) calc(var(--gutter) + 24px); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+     that scrolls sideways, faded at its right edge. A site with that many should use a menu. */
+  .console-topbar__links:has(> :nth-child(4)) { flex: 1 1 100%; justify-content: flex-start; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) calc(var(--gutter) + 24px); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
   .console-topbar__links::-webkit-scrollbar { display: none; }
   .console-topbar__links:has(> :nth-child(4)) > * { flex-shrink: 0; }
 }
+/* Below 900px the bar is one row: the page heading right below already says where the
+   reader is, so the location line goes. */
+@media (max-width: 900px) {
+  .console-topbar__crumbs { display: none; }
+}
 @media (max-width: 640px) {
-  /* On a phone the links always take the second row; three already need the scrolling line. */
-  .console-topbar__links { flex: 1 1 100%; justify-content: flex-start; margin-left: 0; }
-  .console-topbar__links:has(> :nth-child(3)) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) calc(var(--gutter) + 24px); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
-  .console-topbar__links:has(> :nth-child(3)) > * { flex-shrink: 0; }
+  /* Two or three links take a second row; a single entry stays beside the primary one. */
+  .console-topbar__links:has(> :nth-child(2)) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: flex-start; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
+  .console-topbar__links:has(> :nth-child(2)) > * { flex-shrink: 0; }
+  /* Labels alone fit three links on that row; their icons are decoration. */
+  .console-topbar__links:has(> :nth-child(2)) .console-topbar__link { padding-inline: 8px; }
+  .console-topbar__links:has(> :nth-child(2)) .console-topbar__link svg { display: none; }
+  .console-topbar__links:has(> :nth-child(4)) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) calc(var(--gutter) + 24px); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  /* An entry with an icon may drop its label here; its accessible name stays. */
+  .console-topbar .console-topbar__link--icon-on-phone { min-width: 44px; padding-inline: 10px; }
+  .console-topbar__link--icon-on-phone > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (pointer: coarse) {
   .console-topbar :is(.console-topbar__primary, .console-topbar__link, .console-topbar__home) { min-height: 44px; }
