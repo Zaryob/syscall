@@ -18,52 +18,44 @@
         <div class="console-hero__copy">
           <h1 id="title" class="home-title console-hero__title">Syscall<span class="console-sr-only"> — <span data-i18n="Linux System Call Reference">{{ labels["Linux System Call Reference"][locale] | escape }}</span></span></h1>
           <p class="home-lead console-hero__lead"><span data-i18n="System call numbers, C signatures, and calling conventions, collected directly from Linux source.">{{ labels["System call numbers, C signatures, and calling conventions, collected directly from Linux source."][locale] | escape }}</span></p>
-          <form class="home-search-wrap" role="search" action="{{ edition_prefix | append: '/' | relative_url }}" method="get">
-            <input type="hidden" name="arch" value="x64">
-            <label class="home-search-box" for="home-search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="home-search" name="q" type="search" required placeholder="{% if locale == 1 %}Çağrı adı, numara veya amaç ara (örn. openat, 257, bellek){% else %}Search by call name, number or purpose (e.g. openat, 257, memory){% endif %}" aria-label="{% if locale == 1 %}x86-64 tablosunda sistem çağrısı ara{% else %}Search system calls in the x86-64 table{% endif %}" autocomplete="off" spellcheck="false">
-              <button type="submit" class="home-search-go">{% if locale == 1 %}Ara{% else %}Search{% endif %}</button>
+          {% comment %}Works without JavaScript as a plain search of the table; app.js answers in the panel while the reader types.{% endcomment %}
+          <form id="lookup" class="lookup" role="search" action="{{ edition_prefix | append: '/' | relative_url }}" method="get">
+            <label class="lookup__line" for="home-search">
+              <span class="lookup__prompt" aria-hidden="true">$ syscall</span>
+              <input id="home-search" name="q" type="search" placeholder="{% if locale == 1 %}openat, 257, bellek…{% else %}openat, 257, memory…{% endif %}" aria-label="{% if locale == 1 %}Sistem çağrısı ara: ad, numara veya amaç{% else %}Find a system call by name, number or purpose{% endif %}" aria-controls="lookup-results" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="submit" class="lookup__go" aria-label="{% if locale == 1 %}Sonuçları tabloda aç{% else %}Open the results in the table{% endif %}">↵</button>
             </label>
-            {% comment %}Crawlable link to the pages scripts/static_pages.py generates; app.js points it at the reader's language.{% endcomment %}
-            <p class="home-search-note">{% if locale == 1 %}Arama x86-64 tablosunda açılır; mimariyi orada değiştirebilirsiniz.{% else %}The search opens in the x86-64 table; you can switch architecture there.{% endif %} <span class="static-links" data-syscall-copy-label="staticIndexLabel"><a data-static-page="call/" href="{{ edition_prefix | append: '/call/' | relative_url }}"><span data-syscall-copy="staticIndex">{{ labels["syscall.staticIndex"][locale] }}</span></a></span></p>
+            <label class="lookup__arch"><span class="console-sr-only">{% if locale == 1 %}Mimari{% else %}Architecture{% endif %}</span><select id="home-arch" name="arch">{% for arch in site.data.syscall_release.architectures %}<option value="{{ arch.id }}">{{ arch.label }}</option>{% endfor %}</select></label>
           </form>
+          <p class="lookup__note">{% if locale == 1 %}Yazdıkça yandaki panel yanıtlar; Enter tam tabloyu açar.{% else %}The panel answers as you type; Enter opens the full table.{% endif %} <span class="static-links" data-syscall-copy-label="staticIndexLabel"><a data-static-page="call/" href="{{ edition_prefix | append: '/call/' | relative_url }}"><span data-syscall-copy="staticIndex">{{ labels["syscall.staticIndex"][locale] }}</span></a></span></p>
         </div>
-        <figure class="console-hero__panel">
-        <figcaption class="console-hero__panel-head"><span>x86-64</span><a data-static-page="arch/x64/" href="{{ edition_prefix | append: '/arch/x64/' | relative_url }}" data-syscall-copy="heroTableLink">{{ labels["syscall.heroTableLink"][locale] }}</a></figcaption>
-<div class="console-hero__screen"><span class="h-dim"> nr  name    rdi      rsi      rdx</span>
-<span class="h-num">  0</span>  <a data-static-page="call/read/" href="{{ edition_prefix | append: '/call/read/' | relative_url }}">read</a>    fd       buf      count
-<span class="h-num">  1</span>  <a data-static-page="call/write/" href="{{ edition_prefix | append: '/call/write/' | relative_url }}">write</a>   fd       buf      count
-<span class="h-num">  9</span>  <a data-static-page="call/mmap/" href="{{ edition_prefix | append: '/call/mmap/' | relative_url }}">mmap</a>    addr     len      prot
-<span class="h-num"> 59</span>  <a data-static-page="call/execve/" href="{{ edition_prefix | append: '/call/execve/' | relative_url }}">execve</a>  filename argv     envp
-<span class="h-num">257</span>  <a data-static-page="call/openat/" href="{{ edition_prefix | append: '/call/openat/' | relative_url }}">openat</a>  dfd      filename flags
-
-<span class="h-dim">mov</span>  eax, 257     <span class="h-dim">; openat</span>
-<span class="h-dim">syscall</span></div>
+        <figure class="console-hero__panel lookup-panel">
+          <figcaption class="console-hero__panel-head"><span id="lookup-context">x86-64 · Linux {{ latest_kernel | remove_first: 'v' }}</span><a id="lookup-table-link" data-static-page="arch/x64/" href="{{ edition_prefix | append: '/arch/x64/' | relative_url }}" data-syscall-copy="heroTableLink">{{ labels["syscall.heroTableLink"][locale] }}</a></figcaption>
+          <div id="lookup-results" class="lookup-results" role="region" aria-live="polite" aria-label="{% if locale == 1 %}Arama sonuçları{% else %}Search results{% endif %}">
+            <ol class="lookup-list">
+              <li><a data-static-page="call/read/" href="{{ edition_prefix | append: '/call/read/' | relative_url }}"><span class="lookup-nr">0</span><span class="lookup-name">read</span><span class="lookup-args">(fd, buf, count)</span></a></li>
+              <li><a data-static-page="call/write/" href="{{ edition_prefix | append: '/call/write/' | relative_url }}"><span class="lookup-nr">1</span><span class="lookup-name">write</span><span class="lookup-args">(fd, buf, count)</span></a></li>
+              <li><a data-static-page="call/mmap/" href="{{ edition_prefix | append: '/call/mmap/' | relative_url }}"><span class="lookup-nr">9</span><span class="lookup-name">mmap</span><span class="lookup-args">(addr, len, prot, flags, fd, off)</span></a></li>
+              <li><a data-static-page="call/execve/" href="{{ edition_prefix | append: '/call/execve/' | relative_url }}"><span class="lookup-nr">59</span><span class="lookup-name">execve</span><span class="lookup-args">(filename, argv, envp)</span></a></li>
+              <li><a data-static-page="call/openat/" href="{{ edition_prefix | append: '/call/openat/' | relative_url }}"><span class="lookup-nr">257</span><span class="lookup-name">openat</span><span class="lookup-args">(dfd, filename, flags, mode)</span></a></li>
+            </ol>
+            <p class="lookup-abi"><span>NR</span> rax = 257 <span>·</span> syscall <span>·</span> rdi, rsi, rdx, r10</p>
+          </div>
         </figure>
       </div>
     </div>
 
     <div class="home-body">
-      <div class="home-stats" aria-label="{% if locale == 1 %}Başvurunun kapsamı{% else %}Scope of the reference{% endif %}">
-        <div class="home-stat-item"><strong class="stat-number">{{ site.data.syscall_release.architectures | size }}</strong><span class="stat-label">{% if locale == 1 %}Mimari tablosu{% else %}Architecture tables{% endif %}</span></div>
-        <div class="home-stat-item"><strong class="stat-number">{{ site.data.syscall_release.syscalls }}</strong><span class="stat-label">{% if locale == 1 %}x86-64 sistem çağrısı{% else %}x86-64 system calls{% endif %}</span></div>
-        <div class="home-stat-item"><strong class="stat-number">{{ site.data.syscall_release.versions }}</strong><span class="stat-label">{% if locale == 1 %}Çekirdek sürümü{% else %}Kernel releases{% endif %}</span></div>
-        <div class="home-stat-item"><strong class="stat-number">{{ site.data.syscall_release.updated }}</strong><span class="stat-label">{% if locale == 1 %}Son içe aktarma{% else %}Last import{% endif %}</span></div>
-      </div>
-
       <section id="architectures" class="home-catalog" tabindex="-1" aria-labelledby="architectures-title">
         <div class="home-catalog__header">
           <h2 id="architectures-title" data-syscall-copy="architectureTables">{{ labels["syscall.architectureTables"][locale] }}</h2>
-          <p class="small">{% if locale == 1 %}Numaralar, C bildirimleri ve argüman yazmaçları için bir mimari seçin. Aynı ABI’yi çalıştıran işlemciler aynı tabloyu kullanır.{% else %}Choose an architecture for its numbers, C declarations and argument registers. CPUs that run the same ABI share one table.{% endif %}</p>
+          <p class="small">{% if locale == 1 %}Her satır bir ABI’nin tablosunu açar: giriş komutu, numaranın konduğu yazmaç ve argümanların sırası.{% else %}Each row opens one ABI’s table: its entry instruction, the register that takes the number, and the argument order.{% endif %}</p>
         </div>
-        {% assign bit_groups = '64,32' | split: ',' %}
-        {% for bits in bit_groups %}{% assign bit_number = bits | plus: 0 %}
-        <section class="arch-group arch-group--{{ bits }}" aria-labelledby="arch-group-{{ bits }}">
-          <h3 id="arch-group-{{ bits }}" class="arch-group__heading"><span class="arch-group__indicator" aria-hidden="true"></span>{% if bits == '64' %}{% if locale == 1 %}64 bit ABI’ler{% else %}64-bit ABIs{% endif %}{% else %}{% if locale == 1 %}32 bit ABI’ler{% else %}32-bit ABIs{% endif %}{% endif %} <span class="arch-group__note">{% if bits == '64' %}{% if locale == 1 %}ARG1–ARG6 yazmaç başlıklarıyla{% else %}with ARG1–ARG6 register headings{% endif %}{% else %}{% if locale == 1 %}64 bit değerler yazmaç çifti kullanabilir{% else %}64-bit values may take a register pair{% endif %}{% endif %}</span></h3>
-          <ul class="architecture-links" data-architecture-bits="{{ bits }}">{% for arch in site.data.syscall_release.architectures %}{% if arch.bits == bit_number %}<li><a data-static-page="arch/{{ arch.id }}/" href="{{ edition_prefix | append: '/arch/' | append: arch.id | append: '/' | relative_url }}"><strong>{{ arch.label }}</strong><span class="architecture-links__abi"><code>{{ arch.instruction }}</code> · NR <code>{{ arch.nr }}</code></span></a></li>{% endif %}{% endfor %}</ul>
-        </section>
-        {% endfor %}
+        <div class="arch-list" role="list">
+          <div class="arch-list__head" aria-hidden="true"><span>{% if locale == 1 %}Mimari{% else %}Architecture{% endif %}</span><span>{% if locale == 1 %}Bit{% else %}Bits{% endif %}</span><span>{% if locale == 1 %}Giriş{% else %}Entry{% endif %}</span><span>NR</span><span>ARG1 – ARG6</span><span></span></div>
+          {% for arch in site.data.syscall_release.architectures %}<a role="listitem" class="arch-list__row" data-arch-link="{{ arch.id }}" data-static-page="arch/{{ arch.id }}/" href="{{ edition_prefix | append: '/arch/' | append: arch.id | append: '/' | relative_url }}"><strong>{{ arch.label }}</strong><span class="arch-list__bits">{{ arch.bits }}<span class="console-sr-only"> bit</span></span><code class="arch-list__entry">{{ arch.instruction }}</code><code class="arch-list__nr"><span class="console-sr-only">NR </span>{{ arch.nr }}</code><code class="arch-list__args">{{ arch.registers | join: ' ' }}{% if arch.stack_slots %} +{% if locale == 1 %}yığın{% else %}stack{% endif %}{% endif %}</code><span class="arch-list__open" aria-hidden="true">→</span></a>
+          {% endfor %}
+        </div>
         <p id="library-error" class="error" role="alert" hidden></p>
         <noscript><p><a href="{{ latest_table | relative_url }}"><span data-i18n="the x86-64 table as JSON">{{ labels["the x86-64 table as JSON"][locale] | escape }}</span></a></p></noscript>
       </section>

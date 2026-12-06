@@ -496,18 +496,62 @@ $('rows').addEventListener('click', async event => {
   button.textContent = result;
   signature.querySelector('[role="status"]').textContent = result;
 });
+// The landing page answers a lookup in its panel while the reader types; Enter opens the table.
+const lookupDefaults = ['read', 'write', 'mmap', 'execve', 'openat'];
+const lookupLimit = 6;
+let lookupRequest = 0;
+const parameterName = declaration => declaration.match(/([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?$/)?.[1] ?? declaration;
+async function renderLookup() {
+  const input = $('home-search'), select = $('home-arch'), output = $('lookup-results');
+  if (!input || !select || !output || !manifest) return;
+  const turkish = window.ZaryobI18n.language === 'tr';
+  const request = ++lookupRequest;
+  const arch = select.value;
+  const kernel = manifest.versions.find(version => availableArchitectures(manifest, version).includes(arch));
+  const label = manifest.architectures.find(item => item.id === arch).label;
+  const query = input.value.trim();
+  $('lookup-context').textContent = `${label} · Linux ${kernel.slice(1)}`;
+  $('lookup-table-link').href = referenceURL(query ? { arch, kernel, q: query } : { arch, kernel });
+  let data;
+  try { data = await getSnapshot(kernel, arch); }
+  catch (error) {
+    if (request === lookupRequest) output.innerHTML = `<p class="lookup-empty">${esc(error.message)}</p>`;
+    return;
+  }
+  if (request !== lookupRequest) return;
+  const rows = data.syscalls.filter(row => row.status !== 'unimplemented');
+  const lower = query.toLowerCase();
+  const rank = row => row.name === lower || String(row.number) === lower ? 0 : row.name.startsWith(lower) ? 1 : 2;
+  const matches = query
+    ? searchSyscalls(rows, query).sort((a, b) => rank(a) - rank(b) || a.number - b.number)
+    : lookupDefaults.map(name => rows.find(row => row.name === name)).filter(Boolean);
+  if (!matches.length) {
+    output.innerHTML = `<p class="lookup-empty">${esc(turkish ? `“${query}” için ${label} tablosunda eşleşme yok.` : `Nothing in the ${label} table matches “${query}”.`)}</p>`;
+    return;
+  }
+  const convention = data.calling_convention;
+  const list = matches.slice(0, lookupLimit).map(row => {
+    const names = (row.arguments ?? []).map(parameterName);
+    const href = referenceURL({ arch, kernel }, `#sys-${encodeURIComponent(`${kernel}:${row.number}:${row.name}`)}`);
+    return `<li><a href="${esc(href)}"><span class="lookup-nr">${row.number}</span><span class="lookup-name">${highlightMatch(row.name, query)}</span><span class="lookup-args">${row.arguments ? `(${esc(names.join(', '))})` : ''}</span></a></li>`;
+  }).join('');
+  const first = matches[0];
+  const used = argumentLocations(convention).slice(0, first.arguments?.length ?? 0);
+  const more = matches.length > lookupLimit
+    ? `<p class="lookup-more"><a href="${esc(referenceURL({ arch, kernel, q: query }))}">${esc(turkish ? `${matches.length} eşleşmenin tümünü tabloda aç →` : `Open all ${matches.length} matches in the table →`)}</a></p>` : '';
+  output.innerHTML = `<ol class="lookup-list">${list}</ol>${more}<p class="lookup-abi"><span>NR</span> ${esc(convention.nr)} = ${first.number} <span>·</span> ${esc(convention.instruction)}${used.length ? ` <span>·</span> ${esc(used.join(', '))}` : ''}</p>`;
+}
+for (const [id, event] of [['home-search', 'input'], ['home-arch', 'change']]) $(id)?.addEventListener(event, renderLookup);
 function renderLibrary() {
   document.title = t('Linux System Call Reference');
   const links = new Map(manifest.architectures.map(arch => {
     const kernel = manifest.versions.find(version => availableArchitectures(manifest, version).includes(arch.id));
     return [arch.id, esc(referenceURL({ arch: arch.id, kernel }))];
   }));
-  for (const list of document.querySelectorAll('[data-architecture-bits]')) {
-    list.innerHTML = manifest.architectures.filter(arch => String(arch.bits) === list.dataset.architectureBits).map(arch =>
-      `<li><a href="${links.get(arch.id)}"><strong>${esc(arch.label)}</strong><span class="architecture-links__abi"><code>${esc(arch.instruction)}</code> · NR <code>${esc(arch.nr)}</code></span></a></li>`
-    ).join('');
-  }
   document.querySelectorAll('[data-static-page]').forEach(link => { link.href = staticPage(link.dataset.staticPage); });
+  // With the tables loaded, a row opens the interactive table instead of its static page.
+  document.querySelectorAll('[data-arch-link]').forEach(link => { link.href = links.get(link.dataset.archLink).replace(/&amp;/g, '&'); });
+  renderLookup();
 }
 window.addEventListener('zaryob:language', () => {
   if (!manifest || restoringHistory) return;
