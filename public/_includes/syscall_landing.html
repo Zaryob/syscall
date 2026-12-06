@@ -27,7 +27,7 @@
             </label>
             <label class="lookup__arch"><span class="console-sr-only">{% if locale == 1 %}Mimari{% else %}Architecture{% endif %}</span><select id="home-arch" name="arch">{% for arch in site.data.syscall_release.architectures %}<option value="{{ arch.id }}">{{ arch.label }}</option>{% endfor %}</select></label>
           </form>
-          <p class="lookup__note">{% if locale == 1 %}Yazdıkça yandaki panel yanıtlar; Enter tam tabloyu açar.{% else %}The panel answers as you type; Enter opens the full table.{% endif %} <span class="static-links" data-syscall-copy-label="staticIndexLabel"><a data-static-page="call/" href="{{ edition_prefix | append: '/call/' | relative_url }}"><span data-syscall-copy="staticIndex">{{ labels["syscall.staticIndex"][locale] }}</span></a></span></p>
+          <p class="lookup__note">{% if locale == 1 %}Yazdıkça panel yanıtlar; Enter tam tabloyu açar.{% else %}The panel answers as you type; Enter opens the full table.{% endif %} <span class="static-links" data-syscall-copy-label="staticIndexLabel"><a data-static-page="call/" href="{{ edition_prefix | append: '/call/' | relative_url }}"><span data-syscall-copy="staticIndex">{{ labels["syscall.staticIndex"][locale] }}</span></a></span></p>
         </div>
         <figure class="console-hero__panel lookup-panel">
           <figcaption class="console-hero__panel-head"><span id="lookup-context">x86-64 · Linux {{ latest_kernel | remove_first: 'v' }}</span><a id="lookup-table-link" data-static-page="arch/x64/" href="{{ edition_prefix | append: '/arch/x64/' | relative_url }}" data-syscall-copy="heroTableLink">{{ labels["syscall.heroTableLink"][locale] }}</a></figcaption>
