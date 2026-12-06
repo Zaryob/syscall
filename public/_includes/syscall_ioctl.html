@@ -13,7 +13,7 @@
         <a href="#commands"><span data-i18n="Terminal and socket commands">{{ labels["Terminal and socket commands"][locale] | escape }}</span></a>
         <a href="#magic"><span data-i18n="Registered magic numbers">{{ labels["Registered magic numbers"][locale] | escape }}</span></a>
       </nav>
-      {% include abi-lookup.html label='Find a command' %}
+      {% include abi-lookup.html label='Find a command' prompt='ioctl' %}
       <div id="error" class="error" role="alert" hidden></div>
       <noscript><p><a href="{{ abi_document | relative_url }}"><span data-i18n="the ioctl tables as JSON">{{ labels["the ioctl tables as JSON"][locale] | escape }}</span></a></p></noscript>
     </section>

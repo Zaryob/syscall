@@ -430,8 +430,8 @@ class Writer:
         ranges = {}
         for row in rows:
             ranges.setdefault(row['number'] // 100 * 100, []).append(row['number'])
-        body.append('<form class="static-filter" role="search" hidden data-count="{count}"><label for="static-filter">{label}<span class="console-sr-only">{more}</span><span aria-hidden="true">:</span></label>'
-                    '<input id="static-filter" type="search" autocomplete="off" spellcheck="false" placeholder="{hint}" aria-describedby="static-filter-count">'
+        body.append('<form class="static-filter" role="search" hidden data-count="{count}"><label class="console-sr-only" for="static-filter">{label}{more}</label>'
+                    '<span class="lookup__line"><span class="lookup__prompt" aria-hidden="true">$ syscall</span><input id="static-filter" type="search" autocomplete="off" spellcheck="false" placeholder="{hint}" aria-describedby="static-filter-count"></span>'
                     '<span id="static-filter-count" class="small" role="status"></span></form>\n'.format(
                         count=escape(t['filter_count']), label=escape(t['filter']), more=escape(t['filter_more']), hint=escape(t['filter_hint'])))
         body.append('<nav class="static-ranges" aria-label="{nav}"><span aria-hidden="true">{jump}:</span><div class="static-ranges-scroll"><ul>{links}</ul>'

@@ -6,7 +6,7 @@
     <section id="reference" data-abi-page="signals" tabindex="-1" aria-labelledby="table-title">
       <h1 id="table-title"><span data-i18n="Linux signals">{{ labels["Linux signals"][locale] | escape }}</span></h1>
       <p class="abi-lede" data-abi-copy="signalsLede">{{ labels["abi.signalsLede"][locale] }}</p>
-      {% include abi-lookup.html label='Find a signal' %}
+      {% include abi-lookup.html label='Find a signal' prompt='signal' %}
       <p id="arch-note" class="small"></p>
       <div class="table-toolbar">
         <p id="results" role="status" aria-live="polite"><span data-i18n="Loading…">{{ labels["Loading…"][locale] | escape }}</span></p>

@@ -1,8 +1,9 @@
 {% comment %}SPDX-License-Identifier: GPL-2.0-only{% endcomment %}
-<div class="lookup-bar">
-  <form id="search-form" role="search">
-    <label for="search"><span data-i18n="{{ include.label }}">{{ include.label }}</span></label>
-    <div class="search-line"><input id="search" type="search" placeholder="Name, number, or text…" data-i18n-placeholder="Name, number, or text…" autocomplete="off" spellcheck="false"><button type="button" id="clear"><span data-i18n="Clear">Clear</span></button></div>
+{% comment %}The same prompt line as the landing page: what is searched, then the architecture as its flag.{% endcomment %}
+<div class="lookup-bar lookup">
+  <form id="search-form" class="lookup__form" role="search">
+    <label class="console-sr-only" for="search"><span data-i18n="{{ include.label }}">{{ include.label }}</span></label>
+    <div class="lookup__line"><span class="lookup__prompt" aria-hidden="true">$ {{ include.prompt }}</span><input id="search" type="search" placeholder="Name, number, or text…" data-i18n-placeholder="Name, number, or text…" autocomplete="off" spellcheck="false"><button type="button" id="clear" class="lookup__go"><span aria-hidden="true">×</span><span class="console-sr-only" data-i18n="Clear">Clear</span></button></div>
   </form>
-  <label class="release-field"><span data-i18n="Architecture">Architecture</span> <span class="console-select"><select id="architecture-picker" disabled aria-label="Architecture" data-i18n-aria-label="Architecture"></select></span></label>
+  <label class="lookup__arch"><span class="console-sr-only" data-i18n="Architecture">Architecture</span><select id="architecture-picker" disabled aria-label="Architecture" data-i18n-aria-label="Architecture"></select></label>
 </div>
