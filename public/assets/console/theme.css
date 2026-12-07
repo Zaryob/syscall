@@ -295,7 +295,8 @@ body.console-site, body.pin-atlas-site { margin: 0; background: var(--paper); co
    or two or three links on one row beneath. */
 .console-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 54px; padding: 8px var(--gutter); border-bottom: 1px solid var(--line); background: var(--paper); font-family: var(--font-mono); }
 .console-topbar :is(.console-topbar__primary, .console-topbar__link) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: auto; max-width: none; margin: 0; border: 1px solid var(--control-border); border-radius: 3px; font: 400 var(--text-xs)/1.5 var(--font-mono); letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.console-topbar .console-topbar__primary { flex: 0 0 auto; min-height: 38px; padding: 7px 14px; border-color: var(--accent); background: var(--accent); color: var(--paper); font-size: var(--text-sm); font-weight: 500; }
+/* With very large text the primary entry may wrap its label rather than widen the page. */
+.console-topbar .console-topbar__primary { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; white-space: normal; min-height: 38px; padding: 7px 14px; border-color: var(--accent); background: var(--accent); color: var(--paper); font-size: var(--text-sm); font-weight: 500; }
 .console-topbar .console-topbar__primary:hover { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); color: var(--paper); }
 .console-topbar .console-topbar__primary:disabled { cursor: progress; opacity: .7; }
 .console-topbar__count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 19px; padding: 0 6px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-size: var(--text-xs); font-weight: 600; line-height: 1; }
@@ -348,6 +349,8 @@ body.console-site, body.pin-atlas-site { margin: 0; background: var(--paper); co
 }
 @media (max-width: 640px) {
   /* Two or three links take a second row; a single entry stays beside the primary one. */
+  .console-topbar:has(.console-topbar__links > :only-child) { flex-wrap: nowrap; }
+  .console-topbar:has(.console-topbar__links > :only-child) .console-topbar__links { flex: 0 0 auto; }
   .console-topbar__links:has(> :nth-child(2)) { flex: 1 1 100%; flex-wrap: nowrap; justify-content: flex-start; margin-left: 0; overflow-x: auto; scrollbar-width: none; }
   .console-topbar__links:has(> :nth-child(2)) > * { flex-shrink: 0; }
   /* Labels alone fit three links on that row; their icons are decoration. */
