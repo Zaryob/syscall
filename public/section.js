@@ -2,12 +2,14 @@
 // The calling-convention, JSON API and source pages: the landing page's former sections.
 import { snapshotPath, withBase } from './paths.mjs';
 import { referenceCopy, secondResult } from './reference.mjs';
+import { keepTableHeadsVisible } from './table-head.mjs';
 
 const { t } = window.ZaryobI18n;
 const $ = id => document.getElementById(id);
 const rootPath = document.querySelector('meta[name="site-root"]').content;
 const sitePath = path => withBase(rootPath, path);
 const entryPath = sitePath(document.documentElement.lang === 'tr' ? 'tr/' : '');
+keepTableHeadsVisible(document.querySelectorAll('.table-scroll > table'));
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 try {

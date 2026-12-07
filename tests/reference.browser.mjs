@@ -89,6 +89,8 @@ test('the ENOSYS note appears only where a release defines no implementation for
   await page.goto(`${base}?arch=x64&kernel=v7.3&q=io_setup&lang=en#sys-io_setup`);
   await detail.waitFor();
   assert.doesNotMatch(await detail.textContent(), /ENOSYS fallback/);
+  // The general note about configuration-dependent calls lives on the sources page.
+  await page.goto(`${base}sources/`);
   assert.match(await page.locator('[data-syscall-copy="availability"]').textContent(), /return ENOSYS when the matching configuration option/);
   await page.goto(`${base}?arch=x86&kernel=v7.3&q=pread64&lang=en#sys-pread64`);
   await detail.waitFor();
@@ -396,8 +398,8 @@ test('an open call names the tab and links to its permanent page in the reader\'
   assert.equal(await page.locator('.detail-row a[href$="/tr/call/openat/"]').count(), 1);
   await page.goto(`${base}?lang=tr`);
   await page.waitForURL(`${base}tr/`);
-  await page.waitForFunction(() => [...document.querySelectorAll('#architecture-links a')].some(link => link.href.includes('arch=arm64')));
-  const architecture=new URL(await page.locator('#architecture-links a').filter({hasText:'AArch64'}).getAttribute('href'),base);
+  await page.waitForFunction(() => [...document.querySelectorAll('.arch-list a[data-arch-link]')].some(link => link.href.includes('arch=arm64')));
+  const architecture=new URL(await page.locator('.arch-list a[data-arch-link]').filter({hasText:'AArch64'}).getAttribute('href'),base);
   assert.equal(architecture.searchParams.get('arch'),'arm64');
   assert.equal(architecture.pathname, '/syscall-test/tr/');
   assert.equal(architecture.searchParams.has('lang'), false);
@@ -407,14 +409,14 @@ test('generated pages are readable without JavaScript and fit a phone', async t 
   const page = await openPage(t, { javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   await page.goto(base);
   // Crawlable links: present in the served HTML, not rendered by the application.
-  assert.equal(await page.locator('#architecture-links a[href="/syscall-test/arch/x64/"]').count(), 1);
+  assert.equal(await page.locator('.arch-list a[href="/syscall-test/arch/x64/"]').count(), 1);
   assert.equal(await page.locator('.static-links a[href="/syscall-test/call/"]').count(), 1);
-  assert.equal(await page.locator('#architecture-links a, .static-links a').count(), 13);
+  assert.equal(await page.locator('.arch-list a[data-arch-link], .static-links a').count(), 13);
 
   await page.goto(`${base}tr/`);
   assert.match(await page.locator('h1').first().textContent(), /Linux Sistem Çağrıları Referansı/);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zaryob.github.io/syscall/tr/');
-  assert.equal(await page.locator('a[href="/syscall-test/tr/errno/"]').count(), 1);
+  assert.equal(await page.locator('.showcase a[href="/syscall-test/tr/errno/"]').count(), 1);
 
   await page.goto(`${base}call/openat/`);
   assert.equal(await page.title(), 'openat — Linux system call numbers by architecture (Linux 7.3)');
@@ -531,7 +533,7 @@ test('a vertical swipe over the table scrolls the page on phones and keeps the h
 });
 
 test('the calling-convention, errno, signal and ioctl tables scroll with the page on phones', async t => {
-  const tables = [['?lang=en', 'Calling conventions'], ['errno/?arch=x64&lang=en', 'errno values for the selected architecture'], ['signals/?arch=x64&lang=en', 'Signals for the selected architecture'], ['ioctl/?arch=x64&lang=en', 'ioctl commands for the selected architecture'], ['ioctl/?arch=x64&lang=en', 'Registered magic numbers']];
+  const tables = [['conventions/', 'Calling conventions'], ['errno/?arch=x64&lang=en', 'errno values for the selected architecture'], ['signals/?arch=x64&lang=en', 'Signals for the selected architecture'], ['ioctl/?arch=x64&lang=en', 'ioctl commands for the selected architecture'], ['ioctl/?arch=x64&lang=en', 'Registered magic numbers']];
   for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
     for (const [address, label] of tables) {
       const page = await openPage(t, { viewport, isMobile: true, hasTouch: true });
@@ -865,7 +867,7 @@ test('advanced options start closed on desktop and open for any active option', 
 test('architecture links are single entries with a usable no-script fallback', async t => {
   const page = await openPage(t);
   await page.goto(`${base}?lang=en`);
-  const links=page.locator('#architecture-links a');
+  const links=page.locator('.arch-list a[data-arch-link]');
   await links.first().waitFor();
   assert.equal(await links.count(),12);
   assert.equal(await page.locator('.static-table-link').count(),0);
