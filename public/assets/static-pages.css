@@ -129,3 +129,11 @@ html.static-jump-ready { scroll-padding-top: calc(var(--static-header) + 8px); }
 @media (max-width: 640px) {
   :is(.static-call-nav__related, .static-ranges ul) > li > a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+@media (max-width: 640px) {
+  .console-syscall .abi-table.static-numbers tbody tr th[scope="row"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
