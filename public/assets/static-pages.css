@@ -6,7 +6,19 @@
 .console-syscall .static-page h1 code { font-size: inherit; }
 .console-syscall .static-page h2 { margin: 34px 0 12px; }
 .console-syscall .static-page h3 { margin: 22px 0 6px; font-size: var(--text-base); color: var(--muted); }
-.console-syscall .static-page > p { max-width: 85ch; }
+.console-syscall .static-page > p { max-width: 70ch; }
+/* Descriptive paragraphs use the prose role; code, tables, facts, name lists and the call navigation stay mono. */
+.console-syscall .static-page :is(p, blockquote) { max-width: 70ch; font-family: var(--font-prose); font-size: var(--text-prose); line-height: var(--line-prose); }
+.console-syscall .static-page p.small { font-size: var(--text-base); }
+.console-syscall .static-page p.static-declaration,
+.console-syscall .static-page .static-table p { max-width: none; font-family: var(--font-mono); font-size: inherit; line-height: inherit; }
+.console-syscall .static-call-nav { margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--text-sm); }
+.console-syscall .static-call-nav h2 { margin: 0 0 10px; font-size: var(--text-base); font-weight: 500; color: var(--ink); }
+.console-syscall .static-page .static-call-nav__adjacent,
+.console-syscall .static-page .static-call-nav__label { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 12px; max-width: none; color: var(--ink); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; }
+.console-syscall .static-page .static-call-nav__label { display: block; margin: 0 0 4px; color: var(--muted); }
+.console-syscall .static-call-nav__related { margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); list-style: none; font-size: var(--text-sm); line-height: 1.7; }
+.console-syscall .static-call-nav__related a { display: inline-block; padding: 3px 0; }
 .console-syscall .static-release { margin-inline-start: 6px; font-size: var(--text-base); white-space: nowrap; }
 .console-syscall .static-note { color: var(--ink); }
 
@@ -89,8 +101,8 @@ html:has(.static-page) { scroll-padding-top: calc(var(--console-header-height, 5
 .console-syscall .static-ranges .static-filter-link[hidden] { display: none; }
 /* static-page.js fades the edge of the line that hides ranges, as the theme does for sideways-scrolling code. */
 .console-syscall .static-ranges::before, .console-syscall .static-ranges::after { content: ""; position: absolute; top: 0; bottom: 0; width: clamp(16px, 8%, 40px); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
-.console-syscall .static-ranges::before { left: var(--ranges-start, 0); background: linear-gradient(to right, var(--surface) 15%, color-mix(in srgb, var(--surface) 0%, transparent)); box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
-.console-syscall .static-ranges::after { right: var(--ranges-end, 0); background: linear-gradient(to left, var(--surface) 15%, color-mix(in srgb, var(--surface) 0%, transparent)); box-shadow: inset -2px 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+.console-syscall .static-ranges::before { left: var(--ranges-start, 0); background: linear-gradient(color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 55%, transparent)) left / 2px 100% no-repeat, linear-gradient(to right, var(--surface) 15%, color-mix(in srgb, var(--surface) 0%, transparent)); }
+.console-syscall .static-ranges::after { right: var(--ranges-end, 0); background: linear-gradient(color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 55%, transparent)) right / 2px 100% no-repeat, linear-gradient(to left, var(--surface) 15%, color-mix(in srgb, var(--surface) 0%, transparent)); }
 .console-syscall .static-ranges--fade-start::before, .console-syscall .static-ranges--fade-end::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .console-syscall .static-ranges::before, .console-syscall .static-ranges::after { transition: none; } }
 @media print { .console-syscall .static-ranges::before, .console-syscall .static-ranges::after { display: none; } }
@@ -111,3 +123,9 @@ html.static-jump-ready { scroll-padding-top: calc(var(--static-header) + 8px); }
 .static-jump-ready .console-syscall .static-calls tbody :is(tr, th)[id] { scroll-margin-top: calc(var(--static-filter) + var(--static-ranges)); }
 /* With large text on a phone the release note no longer fits one line; let it wrap instead of widening the page. */
 @media (max-width: 560px) { .console-syscall .static-release { white-space: normal; } }
+
+/* Phones: standalone links in navigation and index lists, and summary rows, are at least 44px tall.
+   Links inside running text keep their size. Links that are already flex or grid only get the height. */
+@media (max-width: 640px) {
+  :is(.static-call-nav__related, .static-ranges ul) > li > a { display: inline-flex; align-items: center; min-height: 44px; }
+}

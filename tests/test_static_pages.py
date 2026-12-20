@@ -202,6 +202,32 @@ class StaticPageTests(unittest.TestCase):
                 self.assertIn('<form class="static-filter" role="search" hidden', text)
                 self.assertIn('<a class="static-filter-link" href="#static-filter" hidden>{}<span'.format('Search' if lang == 'en' else 'Ara'), text)
 
+    def test_call_navigation_links_az_neighbours_and_related_families(self):
+        names = static_pages.load(PUBLIC)['names']
+        position = names.index('openat')
+        previous_name, next_name = names[position - 1], names[position + 1]
+        for lang, prefix, root in [('en', '', '../../'), ('tr', 'tr/', '../../../tr/')]:
+            text = self.read('{}call/openat/'.format(prefix))
+            nav = re.search(r'<nav class="static-call-nav"[^>]*>(.*?)</nav>', text, re.S)
+            self.assertIsNotNone(nav)
+            self.assertIn('data-pagefind-ignore', nav.group(0))
+            links = re.findall(r'href="([^"]+)"', nav.group(1))
+            for name in (previous_name, next_name, 'openat2'):
+                self.assertIn('{}call/{}/'.format(root, name), links)
+            self.assertIn('Önceki' if lang == 'tr' else 'Previous', nav.group(1))
+            self.assertIn('İlgili çağrılar' if lang == 'tr' else 'Related calls', nav.group(1))
+            pages = set(self.result['paths'][lang])
+            for link in links:
+                parts = [part for part in (prefix + 'call/openat/' + link.split('#')[0]).split('/') if part]
+                resolved = []
+                for part in parts:
+                    if part == '..':
+                        resolved.pop()
+                    elif part != '.':
+                        resolved.append(part)
+                path = '/'.join(resolved) + '/'
+                self.assertIn(path, pages, 'Navigation link {} on the {} openat page'.format(link, lang))
+
     def test_every_internal_link_resolves(self):
         pages = {path for paths in self.result['paths'].values() for path in paths}
         ids = {path: Page(self.read(path)).ids for path in pages}

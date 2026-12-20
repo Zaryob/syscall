@@ -22,6 +22,28 @@ LANGUAGES = ['en', 'tr']
 OUTPUT_DIRS = ['arch', 'call', 'tr/arch', 'tr/call']
 SAFE_NAME = re.compile(r'[A-Za-z0-9_]+')
 
+# Calls that are usually read together. The navigation links only the names that exist in the build.
+CALL_FAMILIES = [
+    ('open', 'openat', 'openat2', 'creat'),
+    ('read', 'pread64', 'readv', 'preadv', 'preadv2'),
+    ('write', 'pwrite64', 'writev', 'pwritev', 'pwritev2'),
+    ('stat', 'lstat', 'fstat', 'newfstatat', 'statx'),
+    ('clone', 'clone3', 'fork', 'vfork'),
+    ('wait4', 'waitid'),
+    ('mmap', 'munmap', 'mprotect', 'mremap', 'madvise'),
+    ('dup', 'dup2', 'dup3'),
+    ('pipe', 'pipe2'),
+    ('accept', 'accept4'),
+    ('poll', 'ppoll', 'select', 'pselect6'),
+    ('epoll_create', 'epoll_create1', 'epoll_ctl', 'epoll_wait', 'epoll_pwait', 'epoll_pwait2'),
+    ('send', 'sendto', 'sendmsg', 'sendmmsg'),
+    ('recv', 'recvfrom', 'recvmsg', 'recvmmsg'),
+]
+RELATED_CALLS = {}
+for _family in CALL_FAMILIES:
+    for _call in _family:
+        RELATED_CALLS.setdefault(_call, []).extend(name for name in _family if name != _call)
+
 TEXT = {
     'en': {
         'site': 'Linux System Call Reference',
@@ -118,6 +140,10 @@ TEXT = {
         'releases_note_introduced': 'Each release is a separate snapshot, and older releases bundle fewer ABIs. Numbers are listed where a release differs from Linux {release}.',
         'manual': 'Manual page',
         'no_manual': 'No manual link is available for this entry.',
+        'call_nav': 'Previous / Next / Related calls',
+        'previous_call': 'Previous',
+        'next_call': 'Next',
+        'related_calls': 'Related calls',
         'index_title': 'Linux system calls A–Z — {count} calls on {abis} ABIs (Linux {release})',
         'index_h1': 'Linux system calls A–Z',
         'index_description': 'Index of {count} Linux system call names with their numbers on {abis} ABIs, and one plain HTML table per ABI for Linux {release}: {labels}.',
@@ -224,6 +250,10 @@ TEXT = {
         'releases_note_introduced': 'Her sürüm ayrı bir veri kümesidir ve eski sürümlerde daha az ABI kayıtlıdır. Numaralar, sürümün Linux {release} ile farklılaştığı yerlerde yazılır.',
         'manual': 'Kılavuz sayfası',
         'no_manual': 'Bu girdi için man sayfası bağlantısı yok.',
+        'call_nav': 'Önceki / Sonraki / İlgili çağrılar',
+        'previous_call': 'Önceki',
+        'next_call': 'Sonraki',
+        'related_calls': 'İlgili çağrılar',
         'index_title': 'A’dan Z’ye Linux sistem çağrıları — {abis} ABI, {count} çağrı (Linux {release})',
         'index_h1': 'A’dan Z’ye Linux sistem çağrıları',
         'index_description': 'Linux {release} sürümündeki {count} sistem çağrısını adlarına göre bulun veya {abis} ABI’nin çağrı tablolarına göz atın: {labels}.',
@@ -626,6 +656,33 @@ class Writer:
         body.append(self.release_rows(lang, name, root=root))
         note_template = t['releases_note_introduced'] if intro_text else t['releases_note']
         body.append('</tbody></table></div>\n<p class="small">{}</p></section>\n'.format(escape(note_template.format(release=self.release))))
+
+        # A-Z neighbours in the existing index order, plus the name families above. Only pages that exist are linked.
+        all_names = self.data['names']
+        position = all_names.index(name)
+        previous_name = all_names[position - 1] if position else None
+        next_name = all_names[position + 1] if position + 1 < len(all_names) else None
+        related = [other for other in RELATED_CALLS.get(name, []) if other in all_names and other != name][:6]
+        nav = ['<nav class="static-call-nav" aria-labelledby="call-nav-title" data-pagefind-ignore>\n',
+               '<h2 id="call-nav-title">{}</h2>\n'.format(escape(t['call_nav'])),
+               '<p class="static-call-nav__adjacent">']
+        if previous_name:
+            nav.append('<a href="{}call/{}/" rel="prev">← {}: {}</a>'.format(
+                escape(home), escape(previous_name), escape(t['previous_call']), escape(previous_name)))
+        if next_name:
+            if previous_name:
+                nav.append(' <span aria-hidden="true">·</span> ')
+            nav.append('<a href="{}call/{}/" rel="next">{}: {} →</a>'.format(
+                escape(home), escape(next_name), escape(t['next_call']), escape(next_name)))
+        nav.append('</p>\n')
+        if related:
+            nav.append('<p class="static-call-nav__label">{}</p>\n<ul class="static-call-nav__related">\n'.format(
+                escape(t['related_calls'])))
+            for other in related:
+                nav.append('<li><a href="{}call/{}/">{}</a></li>\n'.format(escape(home), escape(other), escape(other)))
+            nav.append('</ul>\n')
+        nav.append('</nav>\n')
+        body.append(''.join(nav))
         self.write(lang, path, title, description, [(t['site'], ''), (t['index_crumb'], 'call/'), (name, 'call/{}/'.format(name))], ''.join(body))
 
     # --- index ---------------------------------------------------------
