@@ -50,6 +50,8 @@
     "From this repository, run the importer with Python 3.9 or newer:": ["From this repository, run the importer with Python 3.9 or newer:", "Bu depoda Python 3.9 veya üstüyle içe aktarıcıyı çalıştırın:"],
     "No kernel build is required. The repository includes ready-to-use snapshots, so ordinary browsing works offline.": ["No kernel build is required. The repository includes ready-to-use snapshots, so ordinary browsing works offline.", "Çekirdeği derlemek gerekmez. Depo hazır veri kümelerini içerir; normal gezinme çevrimdışı da çalışır."],
     "The syscall tables": ["The syscall tables", "Sistem çağrısı tabloları"],
+    "Looking for a system call's number, arguments or architectures? Type its name.": ["Looking for a system call's number, arguments or architectures? Type its name.", "Bir sistem çağrısının numarasını, argümanlarını ve hangi mimaride olduğunu arıyorsan adını yaz."],
+    "Examples:": ["Examples:", "Örnekler:"],
     "Find a system call": ["Find a system call", "Sistem çağrısı bul"],
     "Clear": ["Clear", "Temizle"],
     "Kernel release": ["Kernel release", "Çekirdek sürümü"],

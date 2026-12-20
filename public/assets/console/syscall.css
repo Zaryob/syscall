@@ -514,7 +514,7 @@
 /* One page pattern for every reference page: heading, a lead in the reading face, the prompt
    line where there is something to search, then tables that all look alike. */
 .console-syscall :is(.abi-lede, .section-page h1 + p, .static-page > h1 + p) { max-width: 44rem; margin: 0 0 20px; color: var(--muted); font: 400 var(--text-prose)/1.6 var(--font-prose); }
-.console-syscall :is(#reference, .static-page, .section-page) > h1, .console-syscall .section-page h1 { margin: 0 0 12px; font: 500 var(--text-h1)/1.3 var(--font-mono); }
+.console-syscall :is(#reference, .static-page, .section-page) > h1, .console-syscall #reference > #table-title, .console-syscall .section-page h1 { margin: 0 0 12px; font: 500 var(--text-h1)/1.3 var(--font-mono); }
 .console-syscall .static-page h1 code { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
 .console-syscall .static-release { color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
 
@@ -589,3 +589,8 @@
   .console-syscall :is(.lookup-list > li > a, .table-actions > a) { align-items: center; min-height: 44px; }
   .documentation details > summary { min-height: 44px; padding-block: calc((44px - 1lh) / 2); }
 }
+
+/* Home: one line on what to type and three example queries, above the search box. */
+.console-syscall .lookup__intro { max-width: 70ch; margin: 12px 0 10px; font-family: var(--font-prose); font-size: var(--text-base); line-height: var(--line-prose); color: var(--ink); }
+.console-syscall .lookup__examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px; color: var(--muted); font-size: var(--text-sm); }
+@media (max-width: 640px) { .console-syscall .lookup__examples a { display: inline-flex; align-items: center; min-height: 44px; } }

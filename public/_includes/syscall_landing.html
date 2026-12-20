@@ -18,6 +18,8 @@
         <div class="console-hero__copy">
           <h1 id="title" class="home-title console-hero__title">Syscall<span class="console-sr-only"> — <span data-i18n="Linux System Call Reference">{{ labels["Linux System Call Reference"][locale] | escape }}</span></span></h1>
           <p class="home-lead console-hero__lead"><span data-i18n="System call numbers, C signatures, and calling conventions, collected directly from Linux source.">{{ labels["System call numbers, C signatures, and calling conventions, collected directly from Linux source."][locale] | escape }}</span></p>
+          <p class="lookup__intro"><span data-i18n="Looking for a system call's number, arguments or architectures? Type its name.">{{ labels["Looking for a system call's number, arguments or architectures? Type its name."][locale] | escape }}</span></p>
+          <p class="lookup__examples"><span data-i18n="Examples:">{{ labels["Examples:"][locale] | escape }}</span> <a href="{{ edition_prefix | append: '/' | relative_url }}?q=openat"><code>openat</code></a> <a href="{{ edition_prefix | append: '/' | relative_url }}?q=mmap"><code>mmap</code></a> <a href="{{ edition_prefix | append: '/' | relative_url }}?q=clone"><code>clone</code></a></p>
           {% comment %}Works without JavaScript as a plain search of the table; app.js answers in the panel while the reader types.{% endcomment %}
           <form id="lookup" class="lookup" role="search" action="{{ edition_prefix | append: '/' | relative_url }}" method="get">
             <label class="lookup__line" for="home-search">
@@ -105,7 +107,7 @@
 
     <section id="reference" hidden tabindex="-1" aria-labelledby="table-title">
       <p class="table-back" hidden><a id="back-to-architectures" href="{{ edition_prefix | append: '/' | relative_url }}#architectures">← <span data-i18n="Architectures">{{ labels["Architectures"][locale] | escape }}</span></a></p>
-      <h1 id="table-title"><span data-i18n="The syscall tables">{{ labels["The syscall tables"][locale] | escape }}</span></h1>
+      <h2 id="table-title"><span data-i18n="The syscall tables">{{ labels["The syscall tables"][locale] | escape }}</span></h2>
       <div class="lookup-bar lookup">
         <form id="search-form" class="lookup__form" role="search">
           <label class="console-sr-only" for="search"><span data-i18n="Find a system call">{{ labels["Find a system call"][locale] | escape }}</span></label>
