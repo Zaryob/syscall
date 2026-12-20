@@ -811,7 +811,7 @@ test('the range bar fades the side that hides ranges and keeps the target range 
     const tops = new Set([...nav.querySelectorAll('ul a, .static-filter-link:not([hidden])')].map(link => Math.round(link.getBoundingClientRect().top)));
     return { hidden: scroller.scrollWidth - scroller.clientWidth, shown: shown.map(link => link.getAttribute('href')), start: fade('::before'), end: fade('::after'), lines: tops.size, height: nav.offsetHeight };
   });
-  const surface = 'rgb(32, 36, 43)';
+  const surface = 'rgb(21, 24, 27)'; // dark --surface (#15181b)
   for (const [viewport, zoom] of [[{ width: 390, height: 844 }, false], [{ width: 320, height: 568 }, true]]) {
     const page = await openPage(t, { viewport, isMobile: true, hasTouch: true, colorScheme: 'dark', reducedMotion: 'reduce' });
     if (zoom) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => document.head.insertAdjacentHTML('beforeend', '<style>html { font-size: 200% !important }</style>')));
@@ -821,7 +821,9 @@ test('the range bar fades the side that hides ranges and keeps the target range 
     assert.ok(where.hidden > 0, `${label}: the ranges overflow`);
     assert.ok(where.end.on && !where.start.on, `${label}: only the end fades at first`);
     assert.match(where.end.ground, new RegExp(surface.replace(/[()]/g, '\\$&')));
-    assert.match(where.end.edge, /inset/);
+    // The accent edge is a thin gradient layer in front of the fade, not a box-shadow (the suite uses none).
+    assert.match(where.end.ground, /^linear-gradient\(.+\), linear-gradient\(to left/);
+    assert.equal(where.end.edge, 'none');
     assert.equal(where.lines, 1, `${label}: one line`);
     assert.ok(where.height <= viewport.height * 0.15, `${label}: bar ${where.height}px`);
     // A fragment for a later range, or a name in it, scrolls that range into the bar.
